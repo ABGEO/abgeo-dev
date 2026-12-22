@@ -58,6 +58,15 @@ img[width][height] {
   color: #146a4f;
 }
 
+/* Theme dims the footer to 0.65 (3.4:1); 0.8 gives 4.9:1. */
+.footer {
+  opacity: 0.8;
+}
+
+.code-title .copy-button {
+  color: #146a4f;
+}
+
 .calendly-inline-widget {
   min-width: 320px;
   max-width: 652px; /* Calendly's card width, so its ribbon sits in the corner */

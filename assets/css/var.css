@@ -2,4 +2,9 @@
   --background: #efecec;
   --foreground: #2f4858;
   --accent: #18795b;
+
+  /* Code colours with at least 4.5:1 contrast on the code background (#e5e4e5). Override syntax.css. */
+  --first-tone: #146a4f;
+  --second-tone: #2f5f70;
+  --comment: color-mix(in srgb, var(--foreground) 85%, transparent);
 }
