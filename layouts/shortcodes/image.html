@@ -14,10 +14,10 @@
 
 {{- if and $res (eq $res.ResourceType "image") (ne $res.MediaType.SubType "gif") (ne $res.MediaType.SubType "svg") -}}
   {{- $res.Publish -}}
-  {{- $w := int (math.Min (int ($width | default 864)) $res.Width) -}}
+  {{- $w := int (math.Min (int ($width | default 752)) $res.Width) -}}
   {{- $h := int ($height | default (div (mul $w $res.Height) $res.Width)) -}}
-  {{- $x1 := $res.Resize (printf "%dx webp q85" $w) -}}
-  {{- $x2 := $res.Resize (printf "%dx webp q85" (int (math.Min (mul $w 2) $res.Width))) -}}
+  {{- $x1 := partial "webp.html" (dict "res" $res "width" $w) -}}
+  {{- $x2 := partial "webp.html" (dict "res" $res "width" (int (math.Min (mul $w 2) $res.Width))) -}}
   {{- $srcset := cond (eq $x1.RelPermalink $x2.RelPermalink) "" (printf "%s 1x, %s 2x" $x1.RelPermalink $x2.RelPermalink) -}}
   {{- /* Keep on one line: Markdown escapes multi-line tags. */ -}}
   <img src="{{ $x1.RelPermalink }}"{{ with $srcset }} srcset="{{ . }}"{{ end }} data-zoom-src="{{ $res.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" width="{{ $w }}" height="{{ $h }}"{{ with $.Get "style" }} style="{{ . | safeCSS }}"{{ end }} loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async" />

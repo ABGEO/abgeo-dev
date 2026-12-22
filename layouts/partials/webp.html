@@ -1,0 +1,10 @@
+{{- /* Resizes .res to .width as WebP. Lossless when it costs at most 1.5x lossy (screenshots), lossy otherwise (photos). */ -}}
+{{- $lossy := .res.Resize (printf "%dx webp q85" .width) -}}
+{{- $img := $lossy -}}
+{{- if eq .res.MediaType.SubType "png" -}}
+  {{- $lossless := .res.Resize (printf "%dx webp lossless" .width) -}}
+  {{- if le (len $lossless.Content) (mul (len $lossy.Content) 1.5) -}}
+    {{- $img = $lossless -}}
+  {{- end -}}
+{{- end -}}
+{{- return $img -}}

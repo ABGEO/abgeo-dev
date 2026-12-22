@@ -5,6 +5,13 @@ disableHugoGeneratorInject = true
 enableGitInfo = true
 enableRobotsTXT = true
 timeZone = 'Asia/Tbilisi'
+timeout = '5m'
+
+[imaging]
+  resampleFilter = 'lanczos'
+
+  [imaging.webp]
+    method = 4
 
 [markup.goldmark.renderer]
   unsafe = true

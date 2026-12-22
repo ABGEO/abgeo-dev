@@ -26,29 +26,29 @@
 {{- $fetch := cond $priority "high" "auto" -}}
 
 {{- if and $res (eq $res.ResourceType "image") (ne $res.MediaType.SubType "gif") (ne $res.MediaType.SubType "svg") -}}
-  {{- $widths := slice 480 864 1296 1728 -}}
-  {{- if and (lt $res.Width 1728) (not (in $widths $res.Width)) -}}
+  {{- $widths := slice 480 752 1128 1504 -}}
+  {{- if and (lt $res.Width 1504) (not (in $widths $res.Width)) -}}
     {{- $widths = $widths | append $res.Width | sort -}}
   {{- end -}}
   {{- $srcset := slice -}}
   {{- $fallback := false -}}
   {{- range $widths -}}
     {{- if le . $res.Width -}}
-      {{- $img := $res.Resize (printf "%dx webp q80" .) -}}
+      {{- $img := partial "webp.html" (dict "res" $res "width" .) -}}
       {{- $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink .) -}}
-      {{- if eq . 864 }}{{ $fallback = $img }}{{ end -}}
+      {{- if eq . 752 }}{{ $fallback = $img }}{{ end -}}
     {{- end -}}
   {{- end -}}
   {{- if not $srcset -}}
-    {{- $img := $res.Process "webp q80" -}}
+    {{- $img := partial "webp.html" (dict "res" $res "width" $res.Width) -}}
     {{- $srcset = slice (printf "%s %dw" $img.RelPermalink $img.Width) -}}
   {{- end -}}
   {{- if not $fallback -}}
-    {{- $fallback = $res.Resize (printf "%dx webp q80" (math.Min $res.Width 864 | int)) -}}
+    {{- $fallback = partial "webp.html" (dict "res" $res "width" (math.Min $res.Width 752 | int)) -}}
   {{- end -}}
   <img src="{{ $fallback.RelPermalink }}"
     srcset="{{ delimit $srcset ", " }}"
-    sizes="(max-width: 900px) calc(100vw - 40px), 864px"
+    sizes="(max-width: 864px) calc(100vw - 56px), 752px"
     width="{{ $res.Width }}" height="{{ $res.Height }}"
     loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async"
     class="post-cover"
