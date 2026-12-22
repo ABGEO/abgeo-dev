@@ -89,11 +89,6 @@ timeout = '5m'
     name = "Contact"
     url = "/contact/"
     weight = 6
-  [[menu.main]]
-    identifier = "tags"
-    name = "Tags"
-    url = "/tags/"
-    weight = 7
 
 [taxonomies]
   tag = 'tags'

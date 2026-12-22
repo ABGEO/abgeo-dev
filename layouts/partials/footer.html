@@ -1,12 +1,15 @@
 <footer class="footer">
     <div class="footer__inner">
-        {{- /* Links flagged includeInFooter in data/profile.yaml, plus the RSS feed. */ -}}
-        <nav class="footer__links" aria-label="Elsewhere">
-            {{ range where hugo.Data.profile.social "includeInFooter" true }}
-            <a href="{{ .url }}">{{ .label }}</a>
+        {{- /* Site links first (Tags, RSS), then profiles flagged includeInFooter in data/profile.yaml. */ -}}
+        <nav class="footer__links" aria-label="More links">
+            {{ with site.GetPage "/tags" }}
+            <a href="{{ .RelPermalink }}">Tags</a>
             {{ end }}
             {{ with site.Home.OutputFormats.Get "rss" }}
             <a href="{{ .RelPermalink }}" type="application/rss+xml">RSS</a>
+            {{ end }}
+            {{ range where hugo.Data.profile.social "includeInFooter" true }}
+            <a href="{{ .url }}">{{ .label }}</a>
             {{ end }}
         </nav>
         <div class="copyright copyright--user">
