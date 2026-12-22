@@ -17,10 +17,12 @@ social:
     url: "https://github.com/ABGEO"
     includeInAbout: true
     includeInCV: true
+    includeInFooter: true
   - label: "LinkedIn"
     url: "https://linkedin.com/in/abgeo"
     includeInAbout: true
     includeInCV: true
+    includeInFooter: true
   - label: "X (Twitter)"
     url: "https://x.com/ABGEO07"
     includeInAbout: true
