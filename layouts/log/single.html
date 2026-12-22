@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article class="post log-entry">
+    <h1 class="post-title">
+        <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+    </h1>
+    {{ with .GetTerms "tags" }}
+    <span class="post-tags">
+        {{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>&nbsp; {{ end }}
+    </span>
+    {{ end }}
+
+    <div class="post-content log-content">
+        {{ .Content }}
+    </div>
+
+    <nav class="log-nav" aria-label="More log entries">
+        {{ with .NextInSection }}<a href="{{ .RelPermalink }}">&lt; Newer</a>{{ end }}
+        <a href="{{ .CurrentSection.RelPermalink }}">All entries</a>
+        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">Older &gt;</a>{{ end }}
+    </nav>
+</article>
+{{ end }}

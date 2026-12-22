@@ -1,0 +1,25 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with .Content }}
+<div class="index-content log-intro">
+    {{ . }}
+</div>
+{{ end }}
+
+<div class="posts log">
+    {{ range .Paginator.Pages }}
+    <article class="post on-list log-entry">
+        <h2 class="post-title">
+            <a href="{{ .RelPermalink }}">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormat }}</time>
+            </a>
+        </h2>
+        <div class="post-content log-content">
+            {{ .Content }}
+        </div>
+    </article>
+    {{ end }}
+
+    {{ partial "pagination.html" . }}
+</div>
+{{ end }}

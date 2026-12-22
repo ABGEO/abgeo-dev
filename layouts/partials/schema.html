@@ -20,7 +20,7 @@
 {{- if not $img }}{{ $img = index site.Params.images 0 | absURL }}{{ end -}}
 {{- $dateFmt := "2006-01-02T15:04:05-07:00" -}}
 
-{{- if and (eq .Kind "page") (eq .Section "blog") -}}
+{{- if and (eq .Kind "page") (in (slice "blog" "log") .Section) -}}
   {{- $post := dict "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink) "headline" (.Title | plainify) "description" $desc "url" .Permalink "mainEntityOfPage" .Permalink "image" $img "datePublished" (.Date.Format $dateFmt) "dateModified" (.Lastmod.Format $dateFmt) "author" (dict "@id" $personID) "publisher" (dict "@id" $personID) "inLanguage" "en" "wordCount" .WordCount -}}
   {{- with .Params.tags }}{{ $post = merge $post (dict "keywords" (delimit . ", ")) }}{{ end -}}
   {{- $graph = $graph | append $post -}}
@@ -33,7 +33,7 @@
   {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" .Title "mainEntity" (dict "@id" $personID)) -}}
 {{- end -}}
 
-{{- if and (eq .Kind "page") (in (slice "blog" "projects") .Section) -}}
+{{- if and (eq .Kind "page") (in (slice "blog" "log" "projects") .Section) -}}
   {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home) -}}
   {{- with .CurrentSection }}{{ $items = $items | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}{{ end -}}
   {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" (.Title | plainify) "item" .Permalink) -}}

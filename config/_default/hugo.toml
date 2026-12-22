@@ -75,20 +75,25 @@ timeout = '5m'
     url = "/blog/"
     weight = 3
   [[menu.main]]
+    identifier = "log"
+    name = "Log"
+    url = "/log/"
+    weight = 4
+  [[menu.main]]
     identifier = "book"
     name = "Book"
     url = "/book/"
-    weight = 4
+    weight = 5
   [[menu.main]]
     identifier = "contact"
     name = "Contact"
     url = "/contact/"
-    weight = 5
+    weight = 6
   [[menu.main]]
     identifier = "tags"
     name = "Tags"
     url = "/tags/"
-    weight = 6
+    weight = 7
 
 [taxonomies]
   tag = 'tags'
