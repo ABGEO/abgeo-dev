@@ -29,6 +29,10 @@ social:
     url: "https://facebook.com/ABGEO.dev"
     includeInAbout: true
     includeInCV: false
+  - label: "DEV"
+    url: "https://dev.to/abgeo"
+    includeInAbout: false
+    includeInCV: false
 
 skills:
   - name: Go
