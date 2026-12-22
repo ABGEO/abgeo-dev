@@ -1,4 +1,5 @@
-{{- /* Production only; loads once the page is idle. */ -}}
+{{- /* Production only. Loads on the first interaction, or 4s after the page has loaded,
+       whichever comes first, so tag scripts stay off the page's loading path. */ -}}
 {{- $id := .context.Site.Params.tools.google_tag_manager_id -}}
 {{- if and $id hugo.IsProduction -}}
 {{- if eq .type "noscript" -}}
@@ -8,16 +9,20 @@
   (function (w, d, s, l, i) {
     w[l] = w[l] || [];
     w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var done = false, events = ['scroll', 'pointerdown', 'pointermove', 'keydown', 'touchstart'], timer;
     var load = function () {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      events.forEach(function (e) { w.removeEventListener(e, load, { passive: true }); });
       var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
       j.async = true;
       j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + (l != 'dataLayer' ? '&l=' + l : '');
       f.parentNode.insertBefore(j, f);
     };
-    var idle = function () {
-      'requestIdleCallback' in w ? w.requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1);
-    };
-    d.readyState === 'complete' ? idle() : w.addEventListener('load', idle);
+    events.forEach(function (e) { w.addEventListener(e, load, { passive: true }); });
+    var later = function () { timer = setTimeout(load, 4000); };
+    d.readyState === 'complete' ? later() : w.addEventListener('load', later);
   })(window, document, 'script', 'dataLayer', '{{ $id }}');
 </script>
 {{- end -}}
