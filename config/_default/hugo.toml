@@ -29,6 +29,7 @@ timeout = '5m'
   images = ['/og-image.png']
   autoCover = true
   latestContentSize = 5
+  dateFormat = 'Jan 2, 2006'
 
   [params.logo]
     logoText = 'visitor@abgeo.dev:~$'
