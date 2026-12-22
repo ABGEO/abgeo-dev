@@ -393,7 +393,7 @@ Once you have more than a dozen plants, finding the right note gets annoying. I 
 
 For each plant I generate a QR code that simply contains the plant ID (e.g., `P004`). I print it on a small sticker and attach it to the pot.
 
-{{< image src="/blog/my-electronic-garden-in-obsidian/images/qr-sticker.png" alt="QR sticker on a plant pot" position="center" >}}
+{{< image src="/blog/my-electronic-garden-in-obsidian/images/qr-sticker.jpg" alt="QR sticker on a plant pot" position="center" >}}
 
 > Those wires you see attached to the pot are from [Jasmine](https://github.com/ABGEO/maroid/tree/main/plugins/jasmine), the plant management plugin I'm building for [Maroid](https://github.com/ABGEO/maroid). That's a soil moisture sensor. I'm working on collecting various metrics from my plants and their environments, so maybe I'll write about that setup in a future post.
 
