@@ -38,3 +38,11 @@ img[width][height] {
   min-height: 24px;
   line-height: 24px;
 }
+
+.post-meta {
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+}
+
+:not(pre) > code {
+  color: #146a4f;
+}
