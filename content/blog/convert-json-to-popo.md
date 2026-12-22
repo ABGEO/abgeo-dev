@@ -1,5 +1,6 @@
 +++
 title = "Convert JSON to POPO"
+seoDescription = "How to fill Plain Old PHP Objects (POPO) from JSON with the JSON to POPO library, including nested objects, using annotated classes instead of manual mapping."
 date = "2020-05-09T13:37:00+04:00"
 images = []
 tags = ["PHP", "Library"]

@@ -1,5 +1,6 @@
 +++
 title = "How not to be hacked"
+seoDescription = "Simple habits that keep your online accounts safe: strong unique passwords, regular password updates, a password manager and two-factor authentication."
 date = "2020-04-25T15:44:00+04:00"
 images = []
 tags = ["Security"]

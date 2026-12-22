@@ -354,6 +354,7 @@
     Manage multiple Drupal instance updates just in one place
 
 - title: UBill SDK Generator
+  description: "A fully automated system that generates, tests and releases PHP, Go and TypeScript SDKs from the UBill API for the Georgian billing and SMS platform."
   date: "2025-06-02"
   cover: ""
   url: "https://github.com/ubill-ge/sdk-generator"
@@ -372,6 +373,7 @@
     This project powers open-source developer tooling for UBill, a Georgian billing and SMS platform.
 
 - title: Follytics
+  description: "Follytics is an open source GitHub follower analytics service that tracks follows and unfollows over time, with history and a README widget."
   date: "2025-03-03"
   cover: "cover.png"
   url: "https://github.com/ABGEO/follytics"

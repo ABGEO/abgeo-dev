@@ -1,8 +1,9 @@
 +++
 title = "Privacy Policy"
 hideComments = true
+noindex = true
 keywords = ["Privacy Policy", "ABGEO", "Temuri Takalandze", "Data Protection", "GDPR"]
-description = "General Privacy Policy for applications published by Temuri Takalandze (ABGEO)."
+description = "Privacy Policy for applications published by Temuri Takalandze (ABGEO): what information is collected, how it is used and stored, and your rights."
 +++
 
 **Effective date: July 31, 2026**

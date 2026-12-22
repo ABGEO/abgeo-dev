@@ -66,32 +66,32 @@ timeout = '5m'
   [[menu.main]]
     identifier = "about"
     name = "About"
-    url = "/about"
+    url = "/about/"
     weight = 2
   [[menu.main]]
     identifier = "projects"
     name = "Projects"
-    url = "/projects"
+    url = "/projects/"
     weight = 3
   [[menu.main]]
     identifier = "blog"
     name = "Blog"
-    url = "/blog"
+    url = "/blog/"
     weight = 4
   [[menu.main]]
     identifier = "book"
     name = "Book"
-    url = "/book"
+    url = "/book/"
     weight = 5
   [[menu.main]]
     identifier = "contact"
     name = "Contact"
-    url = "/contact"
+    url = "/contact/"
     weight = 6
   [[menu.main]]
     identifier = "tags"
     name = "Tags"
-    url = "/tags"
+    url = "/tags/"
     weight = 7
 
 [taxonomies]

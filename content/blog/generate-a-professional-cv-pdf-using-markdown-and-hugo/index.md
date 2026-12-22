@@ -1,5 +1,6 @@
 +++
 title = "Generate a Professional CV PDF Using Markdown and Hugo"
+seoDescription = "Write your CV in Markdown, render it with a custom Hugo layout and convert it to PDF with WeasyPrint in CI, so your CV and website always stay in sync."
 date = "2024-12-25T20:25:56+04:00"
 cover = "/blog/generate-a-professional-cv-pdf-using-markdown-and-hugo/images/cover.png"
 images = [

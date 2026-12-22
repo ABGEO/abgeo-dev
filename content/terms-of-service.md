@@ -1,8 +1,9 @@
 +++
 title = "Terms of Service"
 hideComments = true
+noindex = true
 keywords = ["Terms of Service", "ABGEO", "Temuri Takalandze", "Terms and Conditions"]
-description = "General Terms of Service for applications published by Temuri Takalandze (ABGEO)."
+description = "Terms of Service for applications published by Temuri Takalandze (ABGEO): acceptable use, third-party services, warranty, liability and governing law."
 +++
 
 **Effective date: July 31, 2026**

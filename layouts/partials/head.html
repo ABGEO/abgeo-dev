@@ -1,8 +1,8 @@
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{{- $termDesc := cond (eq .Kind "term") (printf "Articles and projects about %s by Temuri Takalandze (ABGEO)." .Title) "" -}}
-{{- with or .Description .Summary $termDesc site.Params.description | plainify | htmlUnescape }}
+{{- $termDesc := cond (eq .Kind "term") (printf "Articles, tutorials and open source projects about %s by Temuri Takalandze (ABGEO), a software engineer from Tbilisi, Georgia." .Title) "" -}}
+{{- with or .Params.seoDescription .Description .Summary $termDesc site.Params.description | plainify | htmlUnescape }}
   <meta name="description" content="{{ trim . "\n\r\t " }}" />
 {{- end }}
 
@@ -10,7 +10,12 @@
 {{- if partial "noindex.html" . }}
 <meta name="robots" content="noindex, follow" />
 {{- end }}
-<link rel="canonical" href="{{ .Permalink }}" />
+{{- /* Paginated lists: page N is its own canonical, not page 1. */ -}}
+{{- $canonical := .Permalink -}}
+{{- if in (slice "section" "term") .Kind -}}
+  {{- with .Paginator }}{{ if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end }}{{ end -}}
+{{- end }}
+<link rel="canonical" href="{{ $canonical }}" />
 
 <link rel="shortcut icon" href="{{ "favicon.png" | absURL }}">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | absURL }}">

@@ -1,5 +1,6 @@
 +++
 title = "CLI Authentication, the Right Way"
+seoDescription = "Localhost callback logins break over SSH. How the OAuth 2.0 device authorization grant (RFC 8628) works and how to build CLI authentication the right way."
 date = "2026-06-18T09:57:00+04:00"
 cover = "/blog/cli-authentication-the-right-way/images/cover.png"
 images = [

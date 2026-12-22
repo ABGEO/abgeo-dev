@@ -1,5 +1,6 @@
 +++
 title = "Anyone on the Internet Can Ring Your Doorbell"
+seoDescription = "A cheap Temu smart doorbell trusts forgeable requests and sequential device IDs. One signed API call leaks any device's password and hijacks its live calls."
 date = "2026-05-06T10:35:15+04:00"
 cover = "/blog/anyone-can-ring-your-doorbell/images/cover.png"
 images = [

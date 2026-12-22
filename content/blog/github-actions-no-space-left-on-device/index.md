@@ -1,5 +1,6 @@
 +++
 title = "Fixing \"No Space Left on Device\" in GitHub Actions"
+seoDescription = "GitHub-hosted runners have 14 GB of documented disk space and preinstalled tools use much of it. Find what fills the rest and fix No Space Left on Device."
 date = "2026-12-14T12:00:00+04:00"
 cover = "/blog/github-actions-no-space-left-on-device/images/cover.png"
 images = ["/blog/github-actions-no-space-left-on-device/images/cover.png"]

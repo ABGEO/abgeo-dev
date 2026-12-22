@@ -1,5 +1,7 @@
 +++
 title = "Trivy GitHub Actions Compromised: Full Malware Payload Analysis"
+seoTitle = "Trivy GitHub Actions Compromise: Payload Analysis"
+seoDescription = "Analysis of the Trivy GitHub Actions compromise: 75 of 76 trivy-action tags were force-pushed to ship an infostealer that harvests CI runner credentials."
 date = "2026-03-20T15:28:00+04:00"
 cover = "/blog/trivy-github-actions-compromised-full-payload-analysis/images/cover.png"
 images = [

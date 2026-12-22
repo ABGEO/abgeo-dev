@@ -1,5 +1,5 @@
 +++
 title = "Blog"
 keywords = ["Temuri Takalandze", "ABGEO", "Software Engineer", "Software Development", "Blogs"]
-description = "Stay updated with the latest insights, tutorials, and thoughts from Temuri Takalandze (aka ABGEO). Explore articles on software engineering, projects, and innovative solutions."
+description = "Articles by Temuri Takalandze (ABGEO) on software engineering, security research, Kubernetes, DevOps and CI/CD, with practical tutorials and code."
 +++

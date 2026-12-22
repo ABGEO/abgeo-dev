@@ -1,5 +1,5 @@
 +++
 title = "Projects"
 keywords = ["Temuri Takalandze", "ABGEO", "Software Engineer", "Software Development", "Projects"]
-description = "Explore the innovative projects by Temuri Takalandze (aka ABGEO). Discover software solutions, tools, and creative ideas brought to life with passion and expertise."
+description = "Open source projects by Temuri Takalandze (ABGEO): CLI tools, Go and PHP libraries, Drupal modules, MCP servers and developer tools, with source code."
 +++
