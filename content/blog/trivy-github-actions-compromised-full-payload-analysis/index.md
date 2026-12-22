@@ -5,7 +5,7 @@ cover = "/blog/trivy-github-actions-compromised-full-payload-analysis/images/cov
 images = [
     "/blog/trivy-github-actions-compromised-full-payload-analysis/images/cover.png"
 ]
-tags = ["Security", "GitHub Actions", "Supply Chain", "CI/CD", "DevOps"]
+tags = ["Security", "GitHub Actions", "Supply Chain", "CI-CD", "DevOps"]
 keywords = [
     "Trivy GitHub Actions compromise",
     "trivy-action supply chain attack",

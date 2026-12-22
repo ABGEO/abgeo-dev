@@ -1,5 +1,7 @@
 +++
 layout = "cv"
+title = "Temuri Takalandze CV"
+noindex = true
 [sitemap]
   disable = true
 +++

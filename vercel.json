@@ -4,20 +4,73 @@
     {
       "source": "/(css|js)/(.*)\\.min\\.([0-9a-f]{64})\\.(css|js)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/(.*)_hu_([0-9a-f]+)\\.(webp|png|jpe?g|gif)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/fonts/(.*)\\.woff2",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
       ]
+    },
+    {
+      "source": "/cv/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/files/cv/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/files/signature/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/tags/ci/cd/:path*",
+      "destination": "/tags/ci-cd/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/golang/:path*",
+      "destination": "/tags/go/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/trivy-github-actions-compromised-full-payload",
+      "destination": "/blog/trivy-github-actions-compromised-full-payload-analysis/",
+      "permanent": true
     }
   ]
 }

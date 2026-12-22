@@ -1,0 +1,4 @@
+{{- /* True for pages kept out of search: noindex front matter, or tags with a single page. */ -}}
+{{- $no := eq (printf "%v" .Params.noindex) "true" -}}
+{{- if and (eq .Kind "term") (lt (len .Pages) 2) }}{{ $no = true }}{{ end -}}
+{{- return $no -}}

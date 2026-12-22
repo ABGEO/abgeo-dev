@@ -1,5 +1,5 @@
 locale = 'en-us'
-title = "ABGEO's Personal website"
+title = 'ABGEO.dev'
 copyright = 'Temuri Takalandze (ABGEO)'
 disableHugoGeneratorInject = true
 enableGitInfo = true
@@ -25,6 +25,7 @@ timeout = '5m'
   newerPosts = 'Newer'
   olderPosts = 'Older'
   readOtherPosts = 'See also'
+  description = 'Temuri Takalandze (ABGEO) is a software engineer from Tbilisi, Georgia, working across backend development, DevOps, cloud infrastructure and security.'
   images = ['/og-image.png']
   autoCover = true
   latestContentSize = 5
@@ -39,6 +40,19 @@ timeout = '5m'
 
   [params.tools]
     google_tag_manager_id = 'GTM-T6NWZ5DP'
+
+[related]
+  includeNewer = true
+  threshold = 50
+  toLower = true
+
+  [[related.indices]]
+    name = 'tags'
+    weight = 100
+
+  [[related.indices]]
+    name = 'keywords'
+    weight = 60
 
 [pagination]
   pagerSize = 10

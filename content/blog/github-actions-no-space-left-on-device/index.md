@@ -3,7 +3,7 @@ title = "Fixing \"No Space Left on Device\" in GitHub Actions"
 date = "2026-12-14T12:00:00+04:00"
 cover = "/blog/github-actions-no-space-left-on-device/images/cover.png"
 images = ["/blog/github-actions-no-space-left-on-device/images/cover.png"]
-tags = ["GitHub Actions", "CI/CD", "Docker", "DevOps"]
+tags = ["GitHub Actions", "CI-CD", "Docker", "DevOps"]
 keywords = [
     "github actions no space left on device",
     "github actions disk space",

@@ -5,7 +5,7 @@ cover = "/blog/http-query-method/images/cover.png"
 images = [
     "/blog/http-query-method/images/cover.png"
 ]
-tags = ["HTTP", "API Design", "Golang", "Web Development", "GraphQL"]
+tags = ["HTTP", "API Design", "Go", "Web Development", "GraphQL"]
 keywords = [
     "http query method",
     "rfc 10008",

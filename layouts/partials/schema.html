@@ -1,0 +1,42 @@
+{{- /* JSON-LD: WebSite + Person everywhere, plus BlogPosting, SoftwareSourceCode, ProfilePage and breadcrumbs. */ -}}
+{{- $home := "/" | absURL -}}
+{{- $personID := printf "%s#person" $home -}}
+{{- $sameAs := slice site.Params.social.mastodonUrl -}}
+{{- range hugo.Data.profile.social -}}
+  {{- if and (hasPrefix .url "https://") (ne .label "ABGEO.dev") }}{{ $sameAs = $sameAs | append .url }}{{ end -}}
+{{- end -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" "Temuri Takalandze" "alternateName" "ABGEO" "url" ("about/" | absURL) "image" ("about/images/memoji.png" | absURL) "jobTitle" "Software Engineer" "sameAs" $sameAs -}}
+{{- $website := dict "@type" "WebSite" "@id" (printf "%s#website" $home) "url" $home "name" site.Title "alternateName" (slice "ABGEO" "Temuri Takalandze") "inLanguage" "en" "publisher" (dict "@id" $personID) -}}
+{{- $graph := slice $website $person -}}
+
+{{- $desc := or .Description .Summary | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- $img := "" -}}
+{{- with .Params.cover -}}
+  {{- $c := . -}}
+  {{- with or ($.Resources.GetMatch $c) ($.Resources.GetMatch (strings.TrimPrefix $.RelPermalink $c)) }}{{ $img = .Permalink }}{{ else }}{{ $img = absURL $c }}{{ end -}}
+{{- end -}}
+{{- if not $img }}{{ with or (.Resources.GetMatch "cover.*") (.Resources.GetMatch "images/cover.*") }}{{ $img = .Permalink }}{{ end }}{{ end -}}
+{{- if not $img }}{{ with .Params.images }}{{ $img = index . 0 | absURL }}{{ end }}{{ end -}}
+{{- if not $img }}{{ $img = index site.Params.images 0 | absURL }}{{ end -}}
+{{- $dateFmt := "2006-01-02T15:04:05-07:00" -}}
+
+{{- if and (eq .Kind "page") (eq .Section "blog") -}}
+  {{- $post := dict "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink) "headline" (.Title | plainify) "description" $desc "url" .Permalink "mainEntityOfPage" .Permalink "image" $img "datePublished" (.Date.Format $dateFmt) "dateModified" (.Lastmod.Format $dateFmt) "author" (dict "@id" $personID) "publisher" (dict "@id" $personID) "inLanguage" "en" "wordCount" .WordCount -}}
+  {{- with .Params.tags }}{{ $post = merge $post (dict "keywords" (delimit . ", ")) }}{{ end -}}
+  {{- $graph = $graph | append $post -}}
+{{- else if and (eq .Kind "page") (eq .Section "projects") -}}
+  {{- $proj := dict "@type" "SoftwareSourceCode" "name" .Title "description" $desc "url" .Permalink "image" $img "dateCreated" (.Date.Format $dateFmt) "author" (dict "@id" $personID) -}}
+  {{- with .Params.url }}{{ if strings.Contains . "github.com" }}{{ $proj = merge $proj (dict "codeRepository" .) }}{{ end }}{{ end -}}
+  {{- with .Params.tags }}{{ $proj = merge $proj (dict "keywords" (delimit . ", ")) }}{{ end -}}
+  {{- $graph = $graph | append $proj -}}
+{{- else if eq .RelPermalink "/about/" -}}
+  {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" .Title "mainEntity" (dict "@id" $personID)) -}}
+{{- end -}}
+
+{{- if and (eq .Kind "page") (in (slice "blog" "projects") .Section) -}}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home) -}}
+  {{- with .CurrentSection }}{{ $items = $items | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}{{ end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" (.Title | plainify) "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

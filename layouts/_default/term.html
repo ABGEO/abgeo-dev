@@ -9,9 +9,9 @@
 <div class="posts">
     {{ range $i, $p := .Paginator.Pages }}
     <article class="post on-list">
-        <h1 class="post-title">
+        <h2 class="post-title">
             <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
-        </h1>
+        </h2>
         <div class="post-meta">
             {{- if .Date -}}
             <time class="post-date">
@@ -28,15 +28,11 @@
             {{- end -}}
         </div>
 
-        {{ if .Params.tags }}
-        <span class="post-tags">
-            {{ range .Params.tags }}
-            #<a href="{{ (urlize (printf "tags/%s/" . )) | absLangURL }}">
-                {{- . -}}
-            </a>&nbsp;
-            {{ end }}
-        </span>
-        {{ end }}
+        {{ with .GetTerms "tags" }}
+<span class="post-tags">
+  {{ range . }}#<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>&nbsp; {{ end }}
+</span>
+{{ end }}
 
         {{ partial "cover.html" (dict "page" . "priority" (eq $i 0)) }}
 

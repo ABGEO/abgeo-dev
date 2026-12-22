@@ -1,5 +1,6 @@
 +++
 title = "About Myself"
+description = "Temuri Takalandze (ABGEO) is a software engineer and open source contributor with experience in backend development, DevOps, cloud infrastructure and security."
 keywords = ["Temuri Takalandze", "ABGEO", "Software Engineer", "Software Development"]
 images = ["/about/images/memoji.png"]
 hideComments = true

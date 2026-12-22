@@ -1,0 +1,10 @@
+{{- with where (site.RegularPages.Related .) "Section" .Section | first 3 }}
+<div class="related">
+  <h2>Related posts</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</div>
+{{- end }}

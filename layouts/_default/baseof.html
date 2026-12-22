@@ -3,7 +3,7 @@
 
 <head>
     {{ block "title" . }}
-    <title>{{ if .IsHome }}{{ $.Site.Title }}{{ else }}{{ .Title }} :: {{ $.Site.Title }}{{ end }}</title>
+    <title>{{ .Title }}{{ if eq .Kind "term" }}: Posts and Projects{{ end }} | {{ site.Title }}</title>
     {{ end }}
     {{ partial "head.html" . }}
 </head>

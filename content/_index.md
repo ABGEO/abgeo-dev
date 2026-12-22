@@ -1,4 +1,6 @@
 +++
+title = "Temuri Takalandze (ABGEO), Software Engineer"
+description = "Temuri Takalandze (ABGEO) is a software engineer from Tbilisi, Georgia, working across backend development, DevOps, cloud infrastructure and security."
 keywords = ["Temuri Takalandze", "ABGEO", "Software Engineer", "Software Development"]
 +++
 

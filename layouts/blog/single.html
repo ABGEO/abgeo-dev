@@ -18,13 +18,11 @@
         {{- end -}}
     </div>
 
-    {{ if .Params.tags }}
-    <span class="post-tags">
-        {{ range .Params.tags }}
-        #<a href="{{ (urlize (printf " tags/%s/" .)) | absLangURL }}">{{ . }}</a>&nbsp;
-        {{ end }}
-    </span>
-    {{ end }}
+    {{ with .GetTerms "tags" }}
+<span class="post-tags">
+  {{ range . }}#<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>&nbsp; {{ end }}
+</span>
+{{ end }}
     {{ partial "cover.html" (dict "page" . "priority" true) }}
 
     {{ if (.Params.Toc | default .Site.Params.Toc) }}
@@ -45,6 +43,7 @@
         {{- end -}}
     </div>
 
+    {{ partial "related.html" . }}
     {{ partial "posts_pagination.html" . }}
     {{ partial "comments.html" . }}
 </article>

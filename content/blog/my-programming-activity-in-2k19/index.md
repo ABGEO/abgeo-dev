@@ -7,6 +7,7 @@ tags = ["GitHub", "Statistics"]
 keywords = ["GitHub", "Statistics", "Contributions"]
 showFullContent = false
 readingTime = true
+noindex = true
 +++
 
 My #programming activity in #2k19 :)
