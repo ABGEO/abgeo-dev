@@ -14,5 +14,5 @@ I'm **Temuri Takalandze** (aka **ABGEO**), a software and DevOps engineer in Tbi
 
 Read the [Blog](/blog/), browse my [Projects](/projects/), or find out more [about me](/about/).
 
-[**Let's create something amazing together!**](/book)
+[**Let's create something amazing together!**](/contact/#book)
 {{% /div %}}

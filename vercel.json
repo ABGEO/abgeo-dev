@@ -66,6 +66,11 @@
   ],
   "redirects": [
     {
+      "source": "/book(/.*)?",
+      "destination": "/contact/#book",
+      "permanent": true
+    },
+    {
       "source": "/tags/ci/cd(/.*)?",
       "destination": "/tags/ci-cd/",
       "permanent": true

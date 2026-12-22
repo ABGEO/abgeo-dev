@@ -7,7 +7,6 @@
         "http://localhost:8080/blog/",
         "http://localhost:8080/projects/",
         "http://localhost:8080/contact/",
-        "http://localhost:8080/book/",
         "http://localhost:8080/tags/go/",
         "http://localhost:8080/blog/php2shell-critical-php-rce/",
         "http://localhost:8080/blog/secure-kubernetes-apps-with-cert-manager-and-lets-encrypt/",

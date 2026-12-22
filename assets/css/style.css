@@ -67,12 +67,34 @@ img[width][height] {
   color: #146a4f;
 }
 
+/* Left aligned, with the contact form fieldset's border (theme main.css) but no inner padding. */
 .calendly-inline-widget {
   min-width: 320px;
-  max-width: 652px; /* Calendly's card width, so its ribbon sits in the corner */
-  min-height: 602px; /* Calendly height plus border, avoids a layout shift while it loads */
-  margin: 0 auto;
+  max-width: 654px; /* Calendly's 650px card plus border, so its ribbon sits in the corner */
+  min-height: 604px; /* Calendly's 600px plus border, avoids a layout shift while it loads */
+  margin: 0;
   padding: 0;
+  border: 2px solid var(--foreground);
+  border-radius: calc(var(--radius) * 1.6);
+}
+
+/* Contact page booking link, styled like the theme's form button (which only targets <button>). */
+.calendly-booking a.button {
+  padding: 5px 18px;
+  border: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  transition: background 0.15s linear;
+}
+
+.calendly-booking a.button:hover {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+/* Focused by script when the scheduler opens, so keyboard users land on it; no ring needed. */
+.calendly-inline-widget:focus {
+  outline: none;
 }
 
 /* Blend Calendly's white into the page and shift its blue towards the accent. */

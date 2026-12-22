@@ -80,15 +80,10 @@ timeout = '5m'
     url = "/log/"
     weight = 4
   [[menu.main]]
-    identifier = "book"
-    name = "Book"
-    url = "/book/"
-    weight = 5
-  [[menu.main]]
     identifier = "contact"
     name = "Contact"
     url = "/contact/"
-    weight = 6
+    weight = 5
 
 [taxonomies]
   tag = 'tags'

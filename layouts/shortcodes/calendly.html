@@ -1,2 +1,5 @@
-<div class="calendly-inline-widget framed" data-url="https://calendly.com/abgeo/book-a-time-to-chat?hide_event_type_details=1&hide_gdpr_banner=1" data-resize="true" ></div>
-<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+{{- /* The scheduler loads on click (assets/js/calendly.js). Without JavaScript the button opens Calendly itself. */ -}}
+<div id="book" class="calendly-booking">
+    <a class="button" href="https://calendly.com/abgeo/book-a-time-to-chat" target="_blank" rel="noopener"
+        data-calendly-url="https://calendly.com/abgeo/book-a-time-to-chat?hide_event_type_details=1&hide_gdpr_banner=1">Book a time to chat</a>
+</div>
