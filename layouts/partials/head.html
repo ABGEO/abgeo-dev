@@ -30,7 +30,11 @@
   <link href="{{ .RelPermalink }}" rel="alternate" type="application/json" title="{{ $.Site.Title }}" />
 {{ end }}
 
-{{ template "_internal/opengraph.html" . }}
+{{- $og := partial "opengraph.html" . }}
+{{- if ne $canonical .Permalink }}
+  {{- $og = replace $og (printf `og:url" content="%s"` .Permalink) (printf `og:url" content="%s"` $canonical) }}
+{{- end }}
+{{ $og | safeHTML }}
 {{ partial "schema.html" . }}
 {{ template "_internal/twitter_cards.html" . }}
 
