@@ -272,6 +272,8 @@
   date: "2022-09-25"
   cover: "cover.gif"
   url: "https://github.com/ABGEO/mailtm"
+  seoTitle: "Mail.tm CLI: Temporary Email From Your Terminal"
+  description: "A free, open source CLI for the Mail.tm disposable email service. Create a temporary inbox, read messages and download attachments from the terminal."
   includeInCV: true
   tags:
     - "Go"
@@ -282,15 +284,58 @@
     - "MailTM"
     - "Disposable Email"
   content: |
-    Here's my latest Go project - Mail.tm CLI, a CLI application for working with Mail.tm's disposable email service.
+    A free, open source command-line client for the [Mail.tm](https://mail.tm) disposable email service, written in Go.
 
     <!--more-->
 
-    Disposable email - is a free email service that allows receiving emails at a temporary address that self-destructs after a specific time elapses.
+    [Mail.tm](https://mail.tm) gives you a free temporary email address that you can use for sign-ups, testing, or
+    anything else where you would rather not hand out your real inbox. `mailtm` lets you use it without opening a
+    browser: create an address, wait for the message, read it, and download its attachments, all from the terminal.
 
-    Mail.tm CLI is a command-line-based application that works with one such service - Mail.tm. Mail.tm CLI allows you to manage a disposable #mailbox and receive emails from the CLI #console.
+    ## Install
 
-    Stars, issues, and Pull Requests are welcome!
+    ```bash
+    # Homebrew (macOS and Linux)
+    brew tap abgeo/mailtm
+    brew install mailtm
+
+    # Arch Linux (AUR)
+    yay -S mailtm-bin
+
+    # Docker
+    docker run --rm -v "$PWD/.mailtm:/root/.mailtm" abgeo/mailtm
+    ```
+
+    There are also APT and YUM repositories and signed binaries for every platform. See the
+    [installation section of the README](https://github.com/ABGEO/mailtm#installation) and the
+    [releases page](https://github.com/ABGEO/mailtm/releases).
+
+    ## Usage
+
+    The quickest start is a random address:
+
+    ```bash
+    mailtm auth random                 # create and log in to a random temporary address
+    mailtm message list                # list received messages
+    mailtm message get <id>            # read a message
+    mailtm message download-attachment <message-id> <attachment-id>
+    mailtm account delete              # delete the address when you are done
+    ```
+
+    | Command | What it does |
+    |---|---|
+    | `auth random` | Create an account with a random address and log in |
+    | `auth register <username> <password>` | Create an account with a chosen name |
+    | `auth login <email> <password>` | Log in to an existing account |
+    | `message list` | List messages in the inbox |
+    | `message get <id>` | Show a single message |
+    | `message download-attachment <message-id> <attachment-id>` | Save an attachment to disk |
+    | `account current` | Show the current account |
+    | `account delete` | Delete the current account |
+
+    Run `mailtm --help` or `mailtm <command> --help` for all options.
+
+    Stars, issues, and pull requests are welcome on [GitHub](https://github.com/ABGEO/mailtm).
 
 - title: "dupman"
   date: "2022-02-09"
@@ -364,6 +409,8 @@
   date: "2026-05-10"
   cover: "cover.webp"
   url: "https://github.com/ABGEO/mezz"
+  seoTitle: "Mezz: Docker WiFi Sandbox for IoT Security Testing"
+  description: "Mezz turns a Linux host into an isolated WiFi access point for inspecting your own IoT devices: DHCP, DNS logging, NAT and optional mitmproxy, in Docker."
   includeInCV: true
   tags:
     - "Docker"
@@ -399,6 +446,52 @@
 
     Mezz is defensive only. It is meant for inspecting devices you own, not for impersonating someone
     else's network. Container images are published to Docker Hub under `abgeo/mezz-*`.
+
+    ## Quick start
+
+    You need a Linux host with Docker, a wifi card that supports AP mode, and a wired uplink. Check AP support with
+    `iw list | grep -A 10 "Supported interface modes"` and look for `* AP`.
+
+    ```bash
+    mkdir mezz && cd mezz
+    curl -O https://raw.githubusercontent.com/ABGEO/mezz/main/docker-compose.yaml
+    curl -o .env https://raw.githubusercontent.com/ABGEO/mezz/main/.env.example
+    $EDITOR .env          # at least set WAN_IFACE and WIFI_IFACE
+    docker compose up -d
+    ```
+
+    To undo the host network changes, run `docker compose run --rm net-init teardown`.
+
+    ## Configuration
+
+    All configuration lives in the `.env` file. The defaults come from
+    [`.env.example`](https://github.com/ABGEO/mezz/blob/main/.env.example).
+
+    | Variable | Default | What it sets |
+    |---|---|---|
+    | `WAN_IFACE` | `eth0` | Wired uplink used for NAT to the internet |
+    | `WIFI_IFACE` | `wlan0` | Wifi card that runs the access point |
+    | `LAN_IFACE` | empty | Optional second wired NIC for RJ45 devices, on the same LAN as wifi clients |
+    | `BR_IFACE` | `br0` | Bridge that joins the wifi and wired LAN |
+    | `WIFI_SSID` | `MezzLab` | Network name |
+    | `WIFI_PASSWORD` | `floor-one-and-a-half` | Wifi password (change it) |
+    | `WIFI_COUNTRY_CODE` | `US` | Regulatory domain for the radio |
+    | `WIFI_HW_MODE` / `WIFI_CHANNEL` | `g` / `1` | Wifi band mode and channel |
+    | `LAN_IP` / `LAN_NETMASK` | `10.15.0.1` / `255.255.255.0` | Address and subnet of the sandbox network |
+    | `LAN_DHCP_START` / `LAN_DHCP_END` | `10.15.0.10` / `10.15.0.100` | DHCP range for clients |
+    | `LAN_DNS_UPSTREAM` | `1.1.1.1` | Upstream DNS resolver |
+    | `LAN_DOMAIN` | `mezz.lab` | Local domain for client hostnames |
+    | `COMPOSE_PROFILES` | empty | Optional services, for example `mitm` |
+    | `MITM_ENABLED` | `false` | Redirect LAN HTTP and HTTPS traffic to mitmproxy |
+    | `MITM_PORT` / `MITM_WEB_PORT` | `8080` / `8081` | mitmproxy proxy and web UI ports |
+    | `MITM_WEB_PASSWORD` | empty | Fixed password for the mitmweb UI |
+
+    To inspect HTTP and HTTPS traffic, set both `COMPOSE_PROFILES=mitm` and `MITM_ENABLED=true`. Only clients that trust
+    the mitmproxy CA show decrypted traffic, so apps with certificate pinning stay opaque. For custom dnsmasq rules, such
+    as static DHCP leases, mount a directory of `*.conf` files over `/etc/dnsmasq.d` in the `lan` service.
+
+    More details are in the [interfaces](https://github.com/ABGEO/mezz/blob/main/docs/interfaces.md) and
+    [troubleshooting](https://github.com/ABGEO/mezz/blob/main/docs/troubleshooting.md) docs.
 
 - title: Siesta
   date: "2026-07-31"

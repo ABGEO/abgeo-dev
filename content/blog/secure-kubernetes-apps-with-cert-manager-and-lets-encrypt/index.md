@@ -1,5 +1,5 @@
 +++
-title = "Secure Kubernetes Apps with Cert-Manager and Let’s Encrypt"
+title = "Let's Encrypt on Kubernetes with cert-manager"
 date = "2025-01-25T19:06:38+04:00"
 cover = "/blog/secure-kubernetes-apps-with-cert-manager-and-lets-encrypt/images/cover.png"
 images = [
@@ -37,7 +37,7 @@ keywords = [
   "Kubernetes secure applications",
   "cert-manager and Let’s Encrypt"
 ]
-description = "Discover how to secure your Kubernetes applications using cert-manager and Let’s Encrypt. This comprehensive guide covers automated SSL certificate management, HTTPS setup, and best practices for reliable and secure deployments."
+description = "Free, auto-renewing TLS on Kubernetes with cert-manager and Let's Encrypt: ClusterIssuers, staging and production certificates, with Ingress or Gateway API."
 showFullContent = false
 readingTime = true
 +++
@@ -63,6 +63,10 @@ Before diving into the setup, ensure you have the following:
 
 1. Ingress Controller
    - An ingress controller (e.g., NGINX or Traefik) must be deployed and properly configured in your cluster to manage HTTP and HTTPS traffic. In this tutorial I'll be using [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx).
+   - **Update:** ingress-nginx is now retired and no longer gets security patches. The cert-manager steps below work the
+     same with any Ingress controller, and there is a [Gateway API section](#using-cert-manager-with-the-gateway-api)
+     near the end. For help picking a replacement, see
+     [Ingress NGINX Alternatives](/blog/nginx-ingress-retirement/).
 
 1. Cert-Manager Installed
    - Cert-manager must be installed and configured to issue and manage certificates. Follow the [cert-manager installation guide](https://cert-manager.io/docs/getting-started/) to set it up.
@@ -457,6 +461,99 @@ curl https://deathstar.abgeo.cloud/v1
 {{< image src="/blog/secure-kubernetes-apps-with-cert-manager-and-lets-encrypt/images/verify-ssl-successfull.png" alt="Successful HTTPS connection with production certificate" position="center" >}}
 
 The response confirms that the Ingress is now secured with a trusted production certificate from Let’s Encrypt. Your application is officially secured and ready to handle HTTPS traffic. 🎉
+
+## Using cert-manager with the Gateway API
+
+If you run the [Gateway API](https://gateway-api.sigs.k8s.io/) instead of Ingress, cert-manager can issue certificates
+for it in almost the same way. Three things change.
+
+**1. Turn on Gateway API support in cert-manager.** It is off by default. Install the Gateway API CRDs first, then
+enable the feature in the cert-manager Helm chart:
+
+```bash
+helm upgrade --install cert-manager jetstack/cert-manager \
+  --namespace cert-manager \
+  --reuse-values \
+  --set config.apiVersion="controller.config.cert-manager.io/v1alpha1" \
+  --set config.kind="ControllerConfiguration" \
+  --set config.enableGatewayAPI=true
+```
+
+If you installed the CRDs after cert-manager was already running, restart the cert-manager deployment so it picks them
+up.
+
+**2. Solve the HTTP-01 challenge through the Gateway.** Replace the `ingress` solver in the ClusterIssuer with a
+`gatewayHTTPRoute` solver that points at your Gateway. cert-manager then creates a temporary HTTPRoute for the
+challenge instead of an Ingress:
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: devops@abgeo.cloud # Update with your email address
+    privateKeySecretRef:
+      name: letsencrypt-prod
+    solvers:
+      - http01:
+          gatewayHTTPRoute:
+            parentRefs:
+              - name: deathstar-gateway
+                namespace: default
+                kind: Gateway
+EOF
+```
+
+**3. Annotate the Gateway instead of the Ingress.** The `cert-manager.io/cluster-issuer` annotation goes on the
+Gateway. cert-manager reads the hostname and the `certificateRefs` of each HTTPS listener and creates the certificate
+for it. Keep a plain HTTP listener on port 80, because Let's Encrypt sends the HTTP-01 challenge there.
+
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: deathstar-gateway
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  gatewayClassName: eg # Update to match your GatewayClass
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      hostname: deathstar.abgeo.cloud
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: deathstar.abgeo.cloud
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: deathstar-tls
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: deathstar
+spec:
+  parentRefs:
+    - name: deathstar-gateway
+  hostnames:
+    - deathstar.abgeo.cloud
+  rules:
+    - backendRefs:
+        - name: deathstar
+          port: 80
+EOF
+```
+
+The rest of the flow is the same as with Ingress: check the Certificate and CertificateRequest resources, test with the
+staging issuer first, then switch to production.
 
 ## Bonus: Let’s Explode the Death Star!
 

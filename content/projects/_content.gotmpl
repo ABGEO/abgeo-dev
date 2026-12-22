@@ -1,10 +1,11 @@
 {{ range hugo.Data.projects }}
   {{ $content := dict "mediaType" "text/markdown" "value" .content }}
   {{ $dates := dict "date" (time.AsTime .date) }}
-  {{ $params := dict "url" .url "tags" .tags "description" .description "hideComments" .hideComments }}
+  {{ $params := dict "url" .url "tags" .tags "seoTitle" .seoTitle "hideComments" .hideComments }}
   {{ $page := dict
     "content" $content
     "dates" $dates
+    "description" (.description | default "")
     "keywords" .keywords
     "kind" "page"
     "params" $params

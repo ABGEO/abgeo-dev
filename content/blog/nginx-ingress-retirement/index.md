@@ -1,5 +1,5 @@
 +++
-title = "Nginx Ingress Is Dead: Your Complete Guide to What Comes Next"
+title = "Ingress NGINX Alternatives: Gateway API and More"
 date = "2026-03-25T19:54:48+04:00"
 cover = "/blog/nginx-ingress-retirement/images/cover.png"
 images = [
@@ -22,7 +22,7 @@ keywords = [
     "kubernetes traffic management",
     "helm chart gateway api migration"
 ]
-description = "The Kubernetes team has retired the nginx ingress controller. The repo is archived, no more releases, no security patches. Here's your complete guide to the three migration paths: Gateway API, dual-support controllers, and alternative ingress controllers, with real examples and honest comparisons."
+description = "ingress-nginx is retired and gets no security patches. Compare the alternatives (Gateway API, Traefik, HAProxy, Kong, Contour, Cilium) and plan your migration."
 showFullContent = false
 readingTime = true
 +++
@@ -34,6 +34,11 @@ That era is over. The Kubernetes team [announced the retirement](https://kuberne
 You can still run the old controller versions in your cluster, but they are no longer maintained and will not receive any support or security updates. Running unpatched infrastructure in production is a risk that only grows with time, and I would highly not recommend it.
 
 In this post, we'll go through the different options you have: migrating to the Gateway API, picking a controller that supports both old and new APIs, or simply swapping nginx for another Ingress controller.
+
+**Short answer:** for a new setup, move to the Gateway API (Envoy Gateway, Traefik or Cilium). For a large existing
+Ingress setup, switch to a controller that supports both APIs, like Traefik or Cilium, and migrate routes later. If you
+have to stay on the Ingress API, Traefik is the most direct replacement, HAProxy is the fastest, and Kong adds API
+gateway features. The details and trade-offs are below.
 
 ## What Happened and Why
 
@@ -215,7 +220,7 @@ The Gateway API is a specification, not a product. You need an implementation to
 - Vendor-specific CRDs (KongPlugin, KongConsumer) add complexity
 - For simple routing, it's more than you need
 
-#### Quick Comparison
+#### Ingress NGINX Alternatives Compared
 
 | Implementation | Conformance | Performance | Complexity | Best For |
 |---|---|---|---|---|
@@ -448,5 +453,9 @@ If you're starting fresh, go with the Gateway API. Envoy Gateway if you want the
 If you have a large existing Ingress setup, pick a dual-support controller like Traefik or Cilium. Swap the ingress class now, then migrate routes to Gateway API at your own pace.
 
 If you need to stay on Ingress for now, Traefik is the most straightforward replacement. HAProxy if raw performance matters most. Kong if you need the API gateway features.
+
+If you use cert-manager for TLS, it works with the Gateway API as well. My
+[cert-manager and Let's Encrypt guide](/blog/secure-kubernetes-apps-with-cert-manager-and-lets-encrypt/) covers both
+the Ingress and the Gateway API setup.
 
 Whatever path you pick, don't sit on it. Every day you're running an unpatched ingress controller in production is a day you're accumulating risk. The project is already archived. The clock isn't ticking, it's already stopped.

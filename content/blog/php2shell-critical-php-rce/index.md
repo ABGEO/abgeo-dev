@@ -1,5 +1,5 @@
 +++
-title = "php2shell, Two Critical PHP Bugs Leaked Before the Patch"
+title = "php2shell: Critical PHP RCE and Fixed Versions"
 date = "2026-10-21T12:13:26+04:00"
 cover = "/blog/php2shell-critical-php-rce/images/cover.png"
 images = [
@@ -20,7 +20,7 @@ keywords = [
     "php vulnerability mitigation",
     "php embargo leak"
 ]
-description = "Two critical PHP core bugs leaked a day before the embargo. The fix ships on October 21, and most PHP servers on the internet will not get it."
+description = "php2shell (CVE-2026-109618 and CVE-2026-109619) are two critical PHP RCE bugs, fixed in PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35. Who is affected and what to do."
 showFullContent = false
 readingTime = true
 +++
@@ -36,6 +36,22 @@ I wrote this post with what was public at 08:00 UTC on October 21. The fix is ou
 PHP released 8.5.12, 8.4.27, 8.3.36 and 8.2.35 on October 21. Read the
 [security advisory](https://www.php.net/archive/2026.php#2026-10-21-5) and update now. The advisories list every
 version below these releases as affected. Both bugs work without authentication.
+
+| PHP branch | Fixed in | Official fix |
+|---|---|---|
+| 8.5 | 8.5.12 | Yes |
+| 8.4 | 8.4.27 | Yes |
+| 8.3 | 8.3.36 | Yes |
+| 8.2 | 8.2.35 | Yes (security support ends December 31, 2026) |
+| 8.1, 8.0, 7.4 | No release | Source backports only (see "Old versions" below) |
+| 7.3 and older | No release | None |
+
+**How to check your version.** Run `php -v` on the host, and in every container image that ships PHP. If you install
+PHP from Debian or Ubuntu packages, the upstream version number alone does not tell you if you are patched, because
+distributions backport fixes into their own package versions. Check the
+[Debian security tracker](https://security-tracker.debian.org/tracker/CVE-2026-109618) or the
+[Ubuntu CVE page](https://ubuntu.com/security/CVE-2026-109618) for the fixed package version of your release, and
+compare it with `dpkg -l | grep php` (or `rpm -qa | grep php` on RHEL-based systems).
 
 **The bugs.**
 

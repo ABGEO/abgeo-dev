@@ -1,5 +1,5 @@
 +++
-title = "A New Way to Query HTTP APIs with a Body"
+title = "The HTTP QUERY Method: GET with a Request Body"
 date = "2026-08-13T20:48:39+04:00"
 cover = "/blog/http-query-method/images/cover.png"
 images = [
@@ -22,7 +22,7 @@ keywords = [
     "http query method node.js",
     "http query method nginx"
 ]
-description = "You've probably shipped a POST endpoint that only reads data, because GET can't carry a body and the URL got too long. HTTP finally has a method for that."
+description = "HTTP now has a QUERY method: a safe, idempotent and cacheable request that carries a body. What it is, who supports it today, and a Go server example."
 showFullContent = false
 readingTime = true
 +++

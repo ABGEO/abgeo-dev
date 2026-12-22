@@ -1,5 +1,5 @@
 +++
-title = "Dynamic Environment Variables in Dockerized Next.js: A Flexible Multi-Environment Solution"
+title = "Runtime Env Variables in Dockerized Next.js"
 date = "2025-01-12T21:48:24+04:00"
 cover = "/blog/dynamic-environment-variables-dockerized-nextjs/images/cover.png"
 images = [
@@ -10,7 +10,7 @@ images = [
 ]
 tags = ["Next.js", "Docker", "Environment Variables", "12-Factor"]
 keywords = ["Next.js Docker", "environment variables in Docker", "dynamic config in Next.js", "Docker entrypoint script", "multi-environment deployment", "React environment variables", "NuxtJS Docker", "runtime variable replacement", "containerized frontend apps", "12-factor app principles"]
-description = "Learn how to manage dynamic environment variables in Dockerized Next.js applications. This flexible solution uses a custom Docker entrypoint for runtime replacement, ensuring seamless multi-environment deployments. Works for React, NuxtJS, and more!"
+description = "Next.js bakes NEXT_PUBLIC_ variables into the bundle at build time. Swap them at container start with a Docker entrypoint and run one image everywhere."
 showFullContent = false
 readingTime = true
 +++
