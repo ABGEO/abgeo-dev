@@ -11,7 +11,9 @@
         "http://localhost:8080/tags/go/",
         "http://localhost:8080/blog/php2shell-critical-php-rce/",
         "http://localhost:8080/blog/secure-kubernetes-apps-with-cert-manager-and-lets-encrypt/",
-        "http://localhost:8080/projects/mailtm-cli/"
+        "http://localhost:8080/projects/mailtm-cli/",
+        "http://localhost:8080/log/",
+        "http://localhost:8080/log/2026-12-22/"
       ],
       "numberOfRuns": 1,
       "settings": {
