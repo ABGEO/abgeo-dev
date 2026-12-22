@@ -45,6 +45,7 @@
   date: "2019-02-27"
   cover: "cover.png"
   url: "https://github.com/cherry-framework"
+  description: "A small PHP MVC micro framework from 2019, split into standalone Composer packages for routing, requests, responses, templates and logging."
   includeInCV: false
   tags:
     - "PHP"
@@ -52,12 +53,26 @@
     - "PHP"
     - "Framework"
   content: |
-    My simple PHP micro framework.
+    A small PHP MVC micro framework, split into standalone Composer packages.
+
+    <!--more-->
+
+    Cherry is built from separate packages, each in its own repository under the
+    [cherry-framework](https://github.com/cherry-framework) organization: request, response, router, templater, logger,
+    a CLI console and a logs viewer. The core package wires them together behind a single `Kernel` class.
+
+    An application is a folder with `config/`, `controllers/` and `templates/`. Routes live in `config/routes.json` and
+    map URLs to public methods on plain PHP controller classes. A new project starts from the skeleton:
+
+    ```bash
+    composer create-project cherry-project/framework your-project-name -s dev
+    ```
 
 - title: "docker4symfony"
   date: "2019-05-23"
   cover: "cover.png"
   url: "https://github.com/ABGEO/docker4symfony"
+  description: "A Docker Compose stack for local Symfony development: PHP with Apache, MariaDB, MailHog, phpMyAdmin, Portainer and Traefik."
   includeInCV: true
   tags:
     - "Docker"
@@ -68,12 +83,29 @@
     - "Symfony"
     - "PHP"
   content: |
-    My Docker stack for Symfony projects.
+    A Docker Compose stack for local Symfony development.
+
+    <!--more-->
+
+    docker4symfony gives a Symfony project everything it needs to run locally with one command. A Makefile wraps the
+    common Docker Compose tasks, and Traefik routes each service to its own local hostname.
+
+    | Service | Purpose |
+    |---|---|
+    | PHP with Apache | Runs the app, using the [abgeo/php-symfony](https://hub.docker.com/r/abgeo/php-symfony) image (PHP 5.6 to 7.3) |
+    | MariaDB | Database (10.1 to 10.3) |
+    | MailHog | Catches outgoing email so you can read it in the browser |
+    | phpMyAdmin | Database admin UI |
+    | Portainer | Container management UI |
+    | Traefik | Reverse proxy in front of the services |
+
+    The stack was last updated in 2020, so the PHP and MariaDB versions are old by today's standards.
 
 - title: "nbg-currency"
   date: "2019-07-16"
   cover: "cover.png"
   url: "https://github.com/ABGEO/nbg-currency"
+  description: "A PHP library for National Bank of Georgia (NBG) exchange rates: rate, change, trend and date for 42 currencies."
   includeInCV: false
   tags:
     - "PHP"
@@ -84,12 +116,33 @@
     - "NBG"
     - "API"
   content: |
-    PHP Library for getting data from National Bank of Georgia (NBG)'s API.
+    A PHP library for getting official exchange rates from the National Bank of Georgia (NBG).
+
+    <!--more-->
+
+    The library wraps NBG's currency service in a single `Currency` class. Create it with an ISO 4217 code, or with one of
+    the constants in `CurrencyCodes`, and read the rate, its description, the change since the previous day, the
+    direction of the change and the date.
+
+    ```bash
+    composer require abgeo/nbg-currency
+    ```
+
+    ```php
+    use ABGEO\NBG\Currency;
+    use ABGEO\NBG\Helper\CurrencyCodes;
+
+    $usd = new Currency(CurrencyCodes::USD);
+    echo $usd->getCurrency(); // GEL per 1 USD
+    ```
+
+    It covers 42 currencies, from AED to UZS. The [Drupal module](/projects/nbg-currency-d8/) is built on top of it.
 
 - title: "gen-html"
   date: "2019-07-23"
   cover: "cover.png"
   url: "https://github.com/ABGEO/gen-html"
+  description: "A PHP library for generating HTML5 documents and elements from code: title, meta tags, styles, scripts and common tags."
   includeInCV: false
   tags:
     - "PHP"
@@ -99,12 +152,26 @@
     - "Library"
     - "HTML"
   content: |
-    PHP Library for generating HTML document.
+    A PHP library for generating HTML5 documents from code.
+
+    <!--more-->
+
+    gen-html has two classes. `Document` builds a full HTML5 page: language, charset, title, description, keywords,
+    stylesheets, scripts and body. `Element` builds the tags that go into it, such as links, articles, blockquotes, code,
+    divs, forms and emphasis, and can concatenate them.
+
+    ```bash
+    composer require abgeo/gen-html
+    ```
+
+    It is useful when a script needs to produce a small HTML report or page without pulling in a template engine. Its
+    sibling, [gen-md](/projects/gen-md/), does the same for Markdown.
 
 - title: "nbg-currency-d8"
   date: "2019-08-17"
   cover: "cover.png"
   url: "https://github.com/ABGEO/nbg-currency-d8"
+  description: "A Drupal 8 module that adds a block with official National Bank of Georgia exchange rates for the currencies you choose."
   includeInCV: true
   tags:
     - "PHP"
@@ -114,12 +181,22 @@
     - "Drupal"
     - "NBG"
   content: |
-    Drupal 8 module for working with NBG Currency API.
+    A Drupal 8 module that shows National Bank of Georgia exchange rates in a block.
+
+    <!--more-->
+
+    The module adds a block that lists the current NBG rates for the currencies you select. Place it from
+    `/admin/structure/block`, then pick the currencies on the block's configuration page. Rates come from the
+    [nbg-currency](/projects/nbg-currency/) PHP library.
+
+    It needs Drupal's Block module and the PHP `soap` and `curl` extensions. The module is published on drupal.org as
+    [nbg_currency](https://www.drupal.org/project/nbg_currency).
 
 - title: "gen-md"
   date: "2019-08-29"
   cover: "cover.png"
   url: "https://github.com/ABGEO/gen-md"
+  description: "A PHP library for generating Markdown documents from code: headings, lists, links, images, quotes, and export to a file."
   includeInCV: false
   tags:
     - "PHP"
@@ -129,12 +206,26 @@
     - "Library"
     - "Markdown"
   content: |
-    PHP Library for generating Markdown document.
+    A PHP library for generating Markdown documents from code.
+
+    <!--more-->
+
+    gen-md has two classes. `Element` creates Markdown pieces: headings, paragraphs, line breaks, bold and italic text,
+    blockquotes, lists, horizontal lines, links and images. `Document` collects them and `export2File()` writes the result
+    to disk.
+
+    ```bash
+    composer require abgeo/gen-md
+    ```
+
+    It is handy for generating READMEs, changelogs or reports from data. It follows the same design as
+    [gen-html](/projects/gen-html/).
 
 - title: "covid19-cli"
   date: "2020-04-05"
   cover: "cover.png"
   url: "https://github.com/ABGEO/covid19-cli"
+  description: "A PHP command-line tool from 2020 that showed COVID-19 statistics per country in the terminal, built with Symfony Console."
   includeInCV: false
   tags:
     - "PHP"
@@ -144,7 +235,20 @@
     - "CLI"
     - "COVID-19"
   content: |
-    Simple CLI tool for displaying COVID-19 statistics.
+    A command-line tool for showing COVID-19 statistics per country.
+
+    <!--more-->
+
+    I wrote it in the first weeks of the pandemic, in April 2020, to check the numbers without opening a browser. It is a
+    small Symfony Console application that fetched data with Guzzle and printed it as a table.
+
+    ```bash
+    composer global require abgeo/covid19-cli
+    covid countries        # list country slugs
+    covid display georgia  # statistics for one country
+    ```
+
+    The public API it relied on, covid19api.com, is no longer online, so the tool is kept for reference.
 
 - title: "Stalin's List Website"
   date: "2020-04-25"
@@ -173,6 +277,7 @@
   date: "2020-04-29"
   cover: "cover.png"
   url: "https://github.com/ABGEO/json-to-popo"
+  description: "A PHP library that maps JSON into typed Plain Old PHP Objects, including nested objects, using @var annotations."
   includeInCV: true
   tags:
     - "PHP"
@@ -183,12 +288,30 @@
     - "JSON"
     - "POPO"
   content: |
-    My PHP library to fill Plain Old PHP Object with JSON content.
+    A PHP library that fills Plain Old PHP Objects (POPOs) with JSON content.
+
+    <!--more-->
+
+    Decoding JSON in PHP gives you arrays or `stdClass`. json-to-popo maps it into your own classes instead, including
+    nested objects. It reads the `@var` annotation on each property to know which type to create, so a `Person` with a
+    `Position` that has a `Department` comes out as three real objects.
+
+    ```bash
+    composer require abgeo/json-to-popo
+    ```
+
+    ```php
+    $composer = new \ABGEO\POPO\Composer();
+    $person = $composer->composeObject(file_get_contents('person.json'), Person::class);
+    ```
+
+    It has been installed more than 3,000 times from Packagist.
 
 - title: "XML to JSON"
   date: "2020-05-10"
   cover: "cover.png"
   url: "https://github.com/ABGEO/xml-to-json"
+  description: "A PHP library that converts XML strings and files to JSON, with string and file converters."
   includeInCV: false
   tags:
     - "PHP"
@@ -199,16 +322,29 @@
     - "JSON"
     - "XML"
   content: |
-    Simple way to convert XML to JSON.
+    A simple way to convert XML to JSON in PHP.
 
     <!--more-->
 
-    This package gives you the ability to convert XML string/file to JSON string/file.
+    The library has two converters. `StringConverter` turns an XML string into a JSON string, and `FileConverter` reads an
+    XML file and writes the JSON to another file. Nested elements become nested JSON objects.
+
+    ```bash
+    composer require abgeo/xml-to-json
+    ```
+
+    ```php
+    $converter = new \ABGEO\XmlToJson\StringConverter();
+    echo $converter->convert(file_get_contents('example.xml'));
+    ```
+
+    It has been installed more than 5,000 times from Packagist.
 
 - title: "goclockify"
   date: "2020-07-13"
   cover: "cover.png"
   url: "https://github.com/ABGEO/goclockify"
+  description: "A terminal UI client for the Clockify time tracker, written in Go: browse workspaces and create, edit and delete time entries."
   includeInCV: true
   tags:
     - "Go"
@@ -218,12 +354,28 @@
     - "CLI"
     - "Clockify"
   content: |
-    A terminal-based client for Clockify time tracker
+    A terminal UI client for the [Clockify](https://clockify.me) time tracker, written in Go.
+
+    <!--more-->
+
+    goclockify lets you work with Clockify without leaving the terminal. It shows your workspaces and their time entries
+    side by side, opens the details of an entry, and lets you create, edit and delete entries. Navigation uses Vim-style
+    keys, and every key binding can be changed in the config file.
+
+    ```bash
+    snap install goclockify   # or: yay -S goclockify
+    goclockify                # first run creates ~/.config/abgeo/goclockify/config
+    ```
+
+    Add your Clockify API key to the config as `clockify_api_token` and run it again. Binaries and `.deb` and `.rpm`
+    packages are on the [releases page](https://github.com/ABGEO/goclockify/releases). The interface is built with
+    [termui](https://github.com/gizak/termui).
 
 - title: "nomrebi-web"
   date: "2021-02-27"
   cover: "cover.png"
   url: "https://nomrebi.abgeo.dev"
+  description: "A Flask web app for looking up phone numbers in the Nomrebi.com database, with SMS sign-in and a Georgian interface."
   includeInCV: false
   tags:
     - "Website"
@@ -231,12 +383,23 @@
     - "Website"
     - "Nomrebi"
   content: |
-    Get information about phone numbers stored in the Nomrebi.com database
+    A web app for looking up information about phone numbers stored in the Nomrebi.com database.
+
+    <!--more-->
+
+    nomrebi-web is the third version of the idea, after a Python library
+    ([nomrebi-py](https://github.com/ABGEO/nomrebi-py)) and an Android app
+    ([nomrebi-app](https://github.com/ABGEO/nomrebi-app)), both from 2020. It runs in the browser, so nothing needs to be
+    installed.
+
+    Users sign in by confirming their own phone number with an SMS code. The interface is in Georgian. It is a Flask
+    application with Jinja templates and SCSS, served by Waitress in production.
 
 - title: "vaccination.py"
   date: "2021-09-01"
   cover: "cover.png"
   url: "https://github.com/ABGEO/vaccination-py"
+  description: "A Python CLI from 2021 for checking COVID-19 vaccine availability on Georgia's booking.moh.gov.ge from the terminal."
   includeInCV: false
   tags:
     - "CLI"
@@ -246,12 +409,27 @@
     - "Python"
     - "COVID-19"
   content: |
-    Get COVID-19 vaccination schedules from booking.moh.gov.ge in the CLI.
+    A command-line tool for checking COVID-19 vaccination slots on Georgia's booking portal, booking.moh.gov.ge.
+
+    <!--more-->
+
+    During the 2021 vaccination campaign, finding a free slot meant clicking through the portal again and again.
+    vaccination.py asks for the vaccine, region, municipality and clinic in an interactive menu and prints the available
+    dates as a table. It could also look up an existing booking, and check whether a personal number had won the
+    StopCov vaccination lottery.
+
+    ```bash
+    pip install vaccination
+    vaccination
+    ```
+
+    The campaign is over and the repository is archived.
 
 - title: "httpinfo"
   date: "2022-03-05"
   cover: "cover.png"
   url: "https://github.com/ABGEO/httpinfo"
+  description: "A small shell script that explains any HTTP status code in the terminal, using the descriptions from MDN Web Docs."
   includeInCV: true
   tags:
     - "CLI"
@@ -262,9 +440,19 @@
     - "Shell"
     - "HTTP"
   content: |
-    Display information about HTTP status codes.
+    A small shell script that explains HTTP status codes in the terminal.
 
     <!--more-->
+
+    Run `httpinfo` with a status code and it prints the code's name, a short explanation and a link to read more. The
+    text comes from the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) page for that code, so
+    it stays accurate without bundling any data.
+
+    ```bash
+    sudo curl -L "https://github.com/ABGEO/httpinfo/releases/download/v1.0.3/httpinfo.sh" -o /usr/local/bin/httpinfo
+    sudo chmod +x /usr/local/bin/httpinfo
+    httpinfo 404
+    ```
 
     **Written in Abkhazia, Georgia.**
 
@@ -341,6 +529,7 @@
   date: "2022-02-09"
   cover: ""
   url: "https://github.com/dupmanio"
+  description: "dupman tracks available updates across many Drupal sites from one dashboard, using a Drupal agent module and Go services."
   includeInCV: true
   tags:
     - "Go"
@@ -351,7 +540,17 @@
     - "Drupal"
     - "Microservices"
   content: |
-    Manage multiple Drupal instance updates just in one place
+    Manage updates for many Drupal sites in one place.
+
+    <!--more-->
+
+    Keeping a lot of Drupal sites up to date means logging in to each one to check for core and module updates. dupman
+    collects that in a single dashboard. Each site installs the [dupman agent](https://github.com/dupmanio/agent) module,
+    generates a token, and is registered in the dashboard. dupman then scans the sites on a schedule and notifies you
+    about pending updates.
+
+    The backend is a set of Go services (API, auth, scanner, scheduler and notifications) in a
+    [monorepo](https://github.com/dupmanio/dupman) built with Bazel. The dashboard is a Next.js app with Material UI.
 
 - title: UBill SDK Generator
   description: "A fully automated system that generates, tests and releases PHP, Go and TypeScript SDKs from the UBill API for the Georgian billing and SMS platform."
@@ -368,9 +567,22 @@
     - "OpenAPI"
     - "Automation"
   content: |
-    A fully automated system for generating SDKs from the UBill API. It builds, tests,
-    and releases SDKs for multiple languages like PHP, Go, and JavaScript/TypeScript — with zero manual steps.
-    This project powers open-source developer tooling for UBill, a Georgian billing and SMS platform.
+    A fully automated system that generates, tests and releases UBill API SDKs for PHP, Go and TypeScript.
+
+    <!--more-->
+
+    [UBill](https://ubill.ge) is a Georgian billing and SMS platform. Its API is described in an OpenAPI 3.1
+    specification, and this repository holds that spec together with [OpenAPI Generator](https://openapi-generator.tech/)
+    configurations and custom templates for each language.
+
+    Any change to the spec, configuration or templates regenerates the SDKs, so they always match the API with no manual
+    steps:
+
+    | Language | Package manager | Repository |
+    |---|---|---|
+    | Go | Go modules | [sdk-go](https://github.com/ubill-ge/sdk-go) |
+    | PHP | Composer | [sdk-php](https://github.com/ubill-ge/sdk-php) |
+    | TypeScript | npm | [sdk-ts](https://github.com/ubill-ge/sdk-ts) |
 
 - title: Follytics
   description: "Follytics is an open source GitHub follower analytics service that tracks follows and unfollows over time, with history and a README widget."
