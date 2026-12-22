@@ -6,6 +6,7 @@
   <meta name="description" content="{{ trim . "\n\r\t " }}" />
 {{- end }}
 
+<meta name="author" content="Temuri Takalandze" />
 <meta name="keywords" content="{{ with .Keywords }}{{ delimit . ", " }}{{ else }}{{ $.Site.Params.Keywords }}{{ end }}" />
 {{- if partial "noindex.html" . }}
 <meta name="robots" content="noindex, follow" />
@@ -36,11 +37,23 @@
   {{- $og = replace $og (printf `og:url" content="%s"` .Permalink) (printf `og:url" content="%s"` $canonical) }}
 {{- end }}
 {{- $twitter := partial "twitter_cards.html" . }}
+{{- /* Share image alt text: the date on Log images, the site name on the default image, else the page title. */ -}}
+{{- $imgAlt := .Title | default site.Title | plainify | htmlUnescape -}}
 {{- with partial "log-share-image.html" . }}
   {{- $og = replaceRE `og:image" content="[^"]*"` (printf `og:image" content="%s"` .Permalink) $og }}
   {{- $twitter = replaceRE `twitter:image" content="[^"]*"` (printf `twitter:image" content="%s"` .Permalink) $twitter }}
+  {{- $imgAlt = printf "%s, www.ABGEO.dev/log" ($.Date.Format site.Params.dateFormat) }}
 {{- end }}
+{{- if in $og (printf `og:image" content="%s"` (index site.Params.images 0 | absURL)) }}{{ $imgAlt = "www.ABGEO.dev" }}{{ end }}
+{{- if in $og `og:image" content="` }}{{ if in $og "/images/profile.jpg\"" }}{{ $imgAlt = "Portrait of Temuri Takalandze" }}{{ end }}{{ end }}
+{{- $og = replaceRE `(<meta property="og:image" content="[^"]*">)` (printf `${1}%s<meta property="og:image:alt" content="%s">` "\n" (htmlEscape $imgAlt)) $og }}
+{{- $twitter = replaceRE `(<meta name="twitter:image" content="[^"]*">)` (printf `${1}%s<meta name="twitter:image:alt" content="%s">` "\n" (htmlEscape $imgAlt)) $twitter }}
+{{- /* Facebook expects en_US, Hugo writes the locale in lower case. */ -}}
+{{- $og = replace $og `og:locale" content="en_us"` `og:locale" content="en_US"` }}
 {{ $og | safeHTML }}
+{{- if and (eq .Kind "page") (in (slice "blog" "log") .Section) }}
+<meta property="article:author" content="Temuri Takalandze">
+{{- end }}
 {{ partial "schema.html" . }}
 {{ $twitter | safeHTML }}
 

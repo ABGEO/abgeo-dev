@@ -1,6 +1,7 @@
 +++
 title = "Log: {{ (time .Date).Format "Jan 2, 2006" }}"
 date = "{{ .Date }}"
+# 100-160 characters: LinkedIn warns below 100, search results cut off after about 160.
 description = ""
 tags = []
 draft = true

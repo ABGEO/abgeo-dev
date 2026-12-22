@@ -22,11 +22,11 @@
 {{- $dateFmt := "2006-01-02T15:04:05-07:00" -}}
 
 {{- if and (eq .Kind "page") (in (slice "blog" "log") .Section) -}}
-  {{- $post := dict "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink) "headline" (.Title | plainify) "description" $desc "url" .Permalink "mainEntityOfPage" .Permalink "image" $img "datePublished" (.Date.Format $dateFmt) "dateModified" (.Lastmod.Format $dateFmt) "author" (dict "@id" $personID) "publisher" (dict "@id" $personID) "inLanguage" "en" "wordCount" .WordCount -}}
+  {{- $post := dict "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink) "headline" (.Title | plainify) "description" $desc "url" .Permalink "mainEntityOfPage" .Permalink "image" $img "datePublished" (.Date.Format $dateFmt) "dateModified" (.Lastmod.Format $dateFmt) "author" (dict "@type" "Person" "@id" $personID "name" "Temuri Takalandze" "url" ("about/" | absURL)) "publisher" (dict "@id" $personID) "inLanguage" "en" "wordCount" .WordCount -}}
   {{- with .Params.tags }}{{ $post = merge $post (dict "keywords" (delimit . ", ")) }}{{ end -}}
   {{- $graph = $graph | append $post -}}
 {{- else if and (eq .Kind "page") (eq .Section "projects") -}}
-  {{- $proj := dict "@type" "SoftwareSourceCode" "name" .Title "description" $desc "url" .Permalink "image" $img "dateCreated" (.Date.Format $dateFmt) "author" (dict "@id" $personID) -}}
+  {{- $proj := dict "@type" "SoftwareSourceCode" "name" .Title "description" $desc "url" .Permalink "image" $img "dateCreated" (.Date.Format $dateFmt) "author" (dict "@type" "Person" "@id" $personID "name" "Temuri Takalandze" "url" ("about/" | absURL)) -}}
   {{- with .Params.url }}{{ if strings.Contains . "github.com" }}{{ $proj = merge $proj (dict "codeRepository" .) }}{{ end }}{{ end -}}
   {{- with .Params.tags }}{{ $proj = merge $proj (dict "keywords" (delimit . ", ")) }}{{ end -}}
   {{- $graph = $graph | append $proj -}}
