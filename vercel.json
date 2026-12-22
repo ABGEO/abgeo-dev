@@ -71,6 +71,16 @@
       "source": "/blog/trivy-github-actions-compromised-full-payload",
       "destination": "/blog/trivy-github-actions-compromised-full-payload-analysis/",
       "permanent": true
+    },
+    {
+      "source": "/mezz(/.*)?",
+      "destination": "/projects/mezz/",
+      "permanent": true
+    },
+    {
+      "source": "/project/14(/.*)?",
+      "destination": "/projects/nbg-currency-d8/",
+      "permanent": true
     }
   ]
 }
