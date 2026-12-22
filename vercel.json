@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/cv/:path*",
+      "source": "/cv(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "source": "/files/cv/:path*",
+      "source": "/files/cv(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "source": "/files/signature/:path*",
+      "source": "/files/signature(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -58,12 +58,12 @@
   ],
   "redirects": [
     {
-      "source": "/tags/ci/cd/:path*",
+      "source": "/tags/ci/cd(/.*)?",
       "destination": "/tags/ci-cd/",
       "permanent": true
     },
     {
-      "source": "/tags/golang/:path*",
+      "source": "/tags/golang(/.*)?",
       "destination": "/tags/go/",
       "permanent": true
     },
