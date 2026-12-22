@@ -1,0 +1,27 @@
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    env:
+      HOST: www.abgeo.dev
+      KEY: 066c67cd2fc0313045bf967784ba5f35 # public, served at /<key>.txt
+    steps:
+      - name: Submit sitemap URLs
+        run: |
+          curl -fsS "https://$HOST/sitemap.xml" \
+            | grep -o '<loc>[^<]*' | sed 's/<loc>//' \
+            | jq -R . | jq -s --arg host "$HOST" --arg key "$KEY" \
+                '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: .}' \
+            | curl -fsS -w '%{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+                -H 'Content-Type: application/json; charset=utf-8' --data-binary @-
