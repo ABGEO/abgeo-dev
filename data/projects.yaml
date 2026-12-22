@@ -207,7 +207,7 @@
 
 - title: "goclockify"
   date: "2020-07-13"
-  cover: "cover.gif"
+  cover: "cover.png"
   url: "https://github.com/ABGEO/goclockify"
   includeInCV: true
   tags:
@@ -270,7 +270,7 @@
 
 - title: "MailTM CLI"
   date: "2022-09-25"
-  cover: "cover.gif"
+  cover: "cover.png"
   url: "https://github.com/ABGEO/mailtm"
   seoTitle: "Mail.tm CLI: Temporary Email From Your Terminal"
   description: "A free, open source CLI for the Mail.tm disposable email service. Create a temporary inbox, read messages and download attachments from the terminal."
