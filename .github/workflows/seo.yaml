@@ -1,0 +1,47 @@
+name: SEO checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # enableGitInfo needs history
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
+        with:
+          hugo-version: "0.172.4"
+          extended: true
+
+      - name: Build and serve
+        run: |
+          hugo --minify --baseURL http://localhost:8080/
+          python3 -m http.server 8080 --directory public >/dev/null 2>&1 &
+
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --include '^http://localhost:8080'
+            --base-url http://localhost:8080
+            'public/**/*.html'
+          fail: true
+
+      - name: Lighthouse
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true

@@ -23,7 +23,7 @@
 
   {{ with .GetTerms "tags" }}
 <span class="post-tags">
-  {{ range . }}#<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>&nbsp; {{ end }}
+  {{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>&nbsp; {{ end }}
 </span>
 {{ end }}
 

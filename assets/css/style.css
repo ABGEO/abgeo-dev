@@ -32,3 +32,9 @@ li > p {
 img[width][height] {
   height: auto;
 }
+
+.post-tags a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
