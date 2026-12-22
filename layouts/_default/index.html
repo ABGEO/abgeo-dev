@@ -8,7 +8,7 @@
 
 <div class="index-section latest-content">
     <div class="framed">
-        <h2>Latest blogs</h2>
+        <h2>Latest posts</h2>
 
         <ul>
             {{ range (where .Site.RegularPages "Type" "blog" | first .Site.Params.LatestContentSize) }}
