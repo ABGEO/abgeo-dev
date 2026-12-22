@@ -1,0 +1,6 @@
+{{- /* Publishes the IndexNow key file from the build env so the key stays out of git. */ -}}
+{{- with getenv "HUGO_INDEXNOW_KEY" | strings.TrimSpace -}}
+  {{- if findRE `^[a-zA-Z0-9-]{8,128}$` . -}}
+    {{- $_ := (resources.FromString (printf "%s.txt" .) .).Publish -}}
+  {{- end -}}
+{{- end -}}

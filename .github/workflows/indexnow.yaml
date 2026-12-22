@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HOST: www.abgeo.dev
-      KEY: 066c67cd2fc0313045bf967784ba5f35 # public, served at /<key>.txt
+      KEY: ${{ secrets.INDEXNOW_KEY }}
     steps:
       - name: Submit sitemap URLs
         run: |
