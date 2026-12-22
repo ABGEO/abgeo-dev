@@ -1,0 +1,20 @@
+{{- /*
+  Share image for a Log entry: assets/images/log-share.png (1200x630, styled like og-image.png)
+  with the entry's date drawn in Montserrat Bold. Returns the image resource, or "" for any
+  other page.
+*/ -}}
+{{- $img := "" -}}
+{{- if and (eq .Kind "page") (eq .Section "log") -}}
+  {{- with resources.Get "images/log-share.png" -}}
+    {{- $text := images.Text ($.Date.Format site.Params.dateFormat) (dict
+      "font" (resources.Get "fonts/Montserrat-Bold.ttf")
+      "size" 80
+      "color" "#efecec"
+      "x" 600
+      "y" 262
+      "alignx" "center"
+    ) -}}
+    {{- $img = . | images.Filter $text -}}
+  {{- end -}}
+{{- end -}}
+{{- return $img -}}

@@ -15,6 +15,7 @@
   {{- $c := . -}}
   {{- with or ($.Resources.GetMatch $c) ($.Resources.GetMatch (strings.TrimPrefix $.RelPermalink $c)) }}{{ $img = .Permalink }}{{ else }}{{ $img = absURL $c }}{{ end -}}
 {{- end -}}
+{{- if not $img }}{{ with partial "log-share-image.html" . }}{{ $img = .Permalink }}{{ end }}{{ end -}}
 {{- if not $img }}{{ with or (.Resources.GetMatch "cover.*") (.Resources.GetMatch "images/cover.*") }}{{ $img = .Permalink }}{{ end }}{{ end -}}
 {{- if not $img }}{{ with .Params.images }}{{ $img = index . 0 | absURL }}{{ end }}{{ end -}}
 {{- if not $img }}{{ $img = index site.Params.images 0 | absURL }}{{ end -}}
