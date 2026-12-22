@@ -6,7 +6,7 @@
 {{ end }}
 
 <div class="posts blogs">
-    {{ range .Paginator.Pages }}
+    {{ range $i, $p := .Paginator.Pages }}
     <article class="post on-list">
         <h2 class="post-title">
             <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
@@ -30,7 +30,7 @@
         </span>
         {{ end }}
 
-        {{ partial "cover.html" . }}
+        {{ partial "cover.html" (dict "page" . "priority" (eq $i 0)) }}
 
         <div class="post-content">
             {{ if .Params.showFullContent }}

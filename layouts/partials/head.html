@@ -34,10 +34,11 @@
 
 <link rel="me" href="{{ .Site.Params.social.mastodonUrl }}">
 
+<link rel="preload" href="{{ "fonts/FiraCode-Latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
 {{ $css := resources.Match "css/*.css" }}
 {{ $bundle := sort $css "Name" | resources.Concat "css/bundle.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $bundle.Permalink }}">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/style.min.css">
 
 {{ template "_internal/google_analytics.html" . }}
 

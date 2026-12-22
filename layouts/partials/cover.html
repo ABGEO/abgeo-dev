@@ -1,0 +1,85 @@
+{{- /*
+  Responsive cover image. Overrides the theme's cover.html.
+
+  Accepts either a page, or a dict:
+    page     the page whose cover to render
+    priority true for the above-the-fold cover (eager + high fetch priority)
+
+  The cover is resolved as a page resource so Hugo can resize it and convert
+  it to WebP. Covers that are not page resources fall back to a plain <img>.
+*/ -}}
+{{- $page := . -}}
+{{- $priority := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $priority = .priority | default false -}}
+{{- end -}}
+
+{{- $res := false -}}
+{{- $src := false -}}
+{{- $cover := $page.Params.cover -}}
+{{- if $cover -}}
+  {{- $rel := strings.TrimPrefix $page.RelPermalink $cover -}}
+  {{- with or ($page.Resources.GetMatch $cover) ($page.Resources.GetMatch $rel) -}}
+    {{- $res = . -}}
+  {{- else -}}
+    {{- $src = absURL $cover -}}
+  {{- end -}}
+{{- else if site.Params.autoCover -}}
+  {{- $res = or ($page.Resources.GetMatch "cover.*") ($page.Resources.GetMatch "images/cover.*") -}}
+{{- end -}}
+
+{{- $alt := $page.Title | plainify | default " " -}}
+{{- $title := $page.Params.coverCredit | plainify | default "Cover Image" -}}
+{{- $loading := cond $priority "eager" "lazy" -}}
+{{- $fetch := cond $priority "high" "auto" -}}
+
+{{- if and $res (eq $res.ResourceType "image") (ne $res.MediaType.SubType "gif") (ne $res.MediaType.SubType "svg") -}}
+  {{- /* Content column is at most 864px wide; cover up to 2x for HiDPI. */ -}}
+  {{- $widths := slice 480 864 1296 1728 -}}
+  {{- /* Also offer the full original width when it falls between steps. */ -}}
+  {{- if and (lt $res.Width 1728) (not (in $widths $res.Width)) -}}
+    {{- $widths = $widths | append $res.Width | sort -}}
+  {{- end -}}
+  {{- $srcset := slice -}}
+  {{- $fallback := false -}}
+  {{- range $widths -}}
+    {{- if le . $res.Width -}}
+      {{- $img := $res.Resize (printf "%dx webp q80" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink .) -}}
+      {{- if eq . 864 }}{{ $fallback = $img }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* Images narrower than the smallest width: just convert them. */ -}}
+  {{- if not $srcset -}}
+    {{- $img := $res.Process "webp q80" -}}
+    {{- $srcset = slice (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+  {{- end -}}
+  {{- if not $fallback -}}
+    {{- $fallback = $res.Resize (printf "%dx webp q80" (math.Min $res.Width 864 | int)) -}}
+  {{- end -}}
+  <img src="{{ $fallback.RelPermalink }}"
+    srcset="{{ delimit $srcset ", " }}"
+    sizes="(max-width: 900px) calc(100vw - 40px), 864px"
+    width="{{ $res.Width }}" height="{{ $res.Height }}"
+    loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async"
+    class="post-cover"
+    alt="{{ $alt }}"
+    title="{{ $title }}" />
+{{- else if $res -}}
+  {{- /* GIF/SVG: served as-is, but sized and lazy-loaded. Hugo's GIF and
+         animated WebP encoders blow up long animations (13 MB+ or out of
+         memory), so animated covers are not processed. */ -}}
+  <img src="{{ $res.RelPermalink }}"
+    {{ with $res.Width }}width="{{ . }}" height="{{ $res.Height }}"{{ end }}
+    loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async"
+    class="post-cover"
+    alt="{{ $alt }}"
+    title="{{ $title }}" />
+{{- else if $src -}}
+  <img src="{{ $src }}"
+    loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async"
+    class="post-cover"
+    alt="{{ $alt }}"
+    title="{{ $title }}" />
+{{- end -}}

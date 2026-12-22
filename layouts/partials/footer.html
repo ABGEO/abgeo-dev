@@ -6,13 +6,27 @@
     </div>
 </footer>
 
-{{ $js := slice }}
+{{- /* medium-zoom is fetched at build time, verified against its SRI hash,
+  and bundled with the site's own scripts so no third-party request is needed. */ -}}
+{{ $zoomURL := "https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" }}
+{{ $zoomSRI := "sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" }}
+{{ $zoom := false }}
+{{ with try (resources.GetRemote $zoomURL) }}
+  {{ with .Err }}
+    {{ errorf "Unable to fetch %s: %s" $zoomURL . }}
+  {{ else with .Value }}
+    {{ if ne (. | fingerprint "sha256").Data.Integrity $zoomSRI }}
+      {{ errorf "Integrity check failed for %s" $zoomURL }}
+    {{ end }}
+    {{ $zoom = . }}
+  {{ end }}
+{{ end }}
+
+{{ $js := slice $zoom }}
 {{ range resources.Match "js/*.js" }}
-{{ $js = $js | append (resources.Get . | js.Build) }}
+{{ $js = $js | append (. | js.Build) }}
 {{ end }}
 
 {{ $bundle := $js | resources.Concat "js/bundle.js" | resources.Minify | resources.Fingerprint }}
 
-<script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"
-    integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
-<script type="text/javascript" src="{{ $bundle.RelPermalink }}"></script>
+<script src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" defer></script>
