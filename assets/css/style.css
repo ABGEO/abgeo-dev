@@ -94,7 +94,6 @@ img[width][height] {
 
 /* Left aligned, with the contact form fieldset's border (theme main.css) but no inner padding. */
 .calendly-inline-widget {
-  min-width: 320px;
   max-width: 654px; /* Calendly's 650px card plus border, so its ribbon sits in the corner */
   min-height: 604px; /* Calendly's 600px plus border, avoids a layout shift while it loads */
   margin: 0;
