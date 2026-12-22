@@ -6,10 +6,10 @@
   margin-bottom: 0;
 }
 
-/* Size the mobile dropdown to its links instead of the narrow trigger */
+/* Size the mobile dropdown to its links, never narrower than the trigger */
 .menu--mobile .menu__dropdown {
   width: max-content;
-  min-width: 160px;
+  min-width: 100%;
   max-width: calc(100vw - 40px);
 }
 
@@ -20,6 +20,31 @@
 .header__logo::after {
   content: none;
   display: none;
+}
+
+/* The theme swaps the menu for the hamburger at 684px, sized for a longer menu. The five items still fit next to
+   the logo down to about 592px, so keep the one-row menu until 600px. Font size and padding still change at 684px. */
+@media (min-width: 601px) and (max-width: 684px) {
+  .navigation-menu {
+    margin: 20px 1px;
+  }
+
+  .navigation-menu__inner {
+    flex-direction: row;
+    align-items: normal;
+  }
+
+  .navigation-menu__inner li {
+    padding: 0;
+  }
+
+  .menu--desktop {
+    display: flex;
+  }
+
+  .menu--mobile .menu__trigger {
+    display: none;
+  }
 }
 
 .dot-prefix:before {
