@@ -6,7 +6,7 @@ keywords = ["Temuri Takalandze", "ABGEO", "Software Engineer", "Software Develop
 
 {{% div class="welcome" %}}
 
-{{< image src="/images/memoji.png" alt="Temuri Takalandze" position="center" width="200px" height="200px" priority="true" >}}
+{{< image src="/images/profile.jpg" alt="Temuri Takalandze" position="center" width="200px" height="200px" priority="true" >}}
 
 # Hello there!
 

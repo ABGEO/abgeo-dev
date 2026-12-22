@@ -5,7 +5,7 @@
 {{- range hugo.Data.profile.social -}}
   {{- if and (hasPrefix .url "https://") (ne .label "ABGEO.dev") }}{{ $sameAs = $sameAs | append .url }}{{ end -}}
 {{- end -}}
-{{- $person := dict "@type" "Person" "@id" $personID "name" "Temuri Takalandze" "alternateName" "ABGEO" "url" ("about/" | absURL) "image" ("about/images/memoji.png" | absURL) "jobTitle" "Software Engineer" "sameAs" $sameAs -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" "Temuri Takalandze" "alternateName" "ABGEO" "url" ("about/" | absURL) "image" (resources.Get "images/profile.jpg").Permalink "jobTitle" "Software Engineer" "sameAs" $sameAs -}}
 {{- $website := dict "@type" "WebSite" "@id" (printf "%s#website" $home) "url" $home "name" site.Title "alternateName" (slice "ABGEO" "Temuri Takalandze") "inLanguage" "en" "publisher" (dict "@id" $personID) -}}
 {{- $graph := slice $website $person -}}
 
