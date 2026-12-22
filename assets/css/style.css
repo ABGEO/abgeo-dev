@@ -140,3 +140,21 @@ img[width][height] {
 .footer .copyright span {
   white-space: normal;
 }
+
+/* Intro under a list page title (Blog, Log): close to the title, a little more room before the first item.
+   Doubled class so it outweighs the theme's .index-content margins. */
+h1:has(+ .list-intro) {
+  margin-bottom: 12px;
+}
+
+.index-content.list-intro {
+  margin: 0 0 15px;
+}
+
+.list-intro > :first-child {
+  margin-top: 0;
+}
+
+.list-intro > :last-child {
+  margin-bottom: 0;
+}

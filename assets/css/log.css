@@ -47,22 +47,3 @@
   min-height: 24px;
   padding: 2px 0;
 }
-
-
-/* Intro under the page title: close to the title, a little more room before the first entry.
-   Doubled class because the theme's .index-content (post.css) sorts after this file in the bundle. */
-h1:has(+ .log-intro) {
-  margin-bottom: 12px;
-}
-
-.index-content.log-intro {
-  margin: 0 0 15px;
-}
-
-.log-intro > :first-child {
-  margin-top: 0;
-}
-
-.log-intro > :last-child {
-  margin-bottom: 0;
-}
