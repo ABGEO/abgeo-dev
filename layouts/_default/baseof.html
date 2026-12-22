@@ -9,7 +9,6 @@
 </head>
 
 <body>
-    {{ partial "pixel.html" (dict "context" . "type" "noscript" ) }}
     {{ partial "tag_manager.html" (dict "context" . "type" "noscript" ) }}
 
     {{ $container := cond ($.Site.Params.FullWidthTheme | default false) "container full" (cond

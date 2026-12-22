@@ -6,8 +6,7 @@
     </div>
 </footer>
 
-{{- /* medium-zoom is fetched at build time, verified against its SRI hash,
-  and bundled with the site's own scripts so no third-party request is needed. */ -}}
+{{- /* Fetched at build time; the build fails if the SRI hash changes. */ -}}
 {{ $zoomURL := "https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" }}
 {{ $zoomSRI := "sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" }}
 {{ $zoom := false }}

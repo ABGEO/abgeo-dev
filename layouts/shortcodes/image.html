@@ -1,15 +1,4 @@
-{{- /*
-  Overrides the theme's image shortcode.
-
-  When src resolves to a page resource (e.g. /blog/<slug>/images/x.png) or a
-  file in assets/ (e.g. /images/memoji.png), the image is served as WebP at 1x
-  and 2x of its display width, with width/height set to avoid layout shift.
-  The original stays published at its usual URL and is used as the zoom source.
-  Anything else is rendered as a plain <img>.
-
-  Params: src, alt, position (left|center|right), width, height, style,
-          priority ("true" for above-the-fold images: eager + high priority).
-*/ -}}
+{{- /* Params: src, alt, position, width, height, style, priority. */ -}}
 {{- with .Get "src" -}}
 {{- $src := . -}}
 {{- $alt := $.Get "alt" | default "" | plainify -}}
@@ -25,13 +14,12 @@
 
 {{- if and $res (eq $res.ResourceType "image") (ne $res.MediaType.SubType "gif") (ne $res.MediaType.SubType "svg") -}}
   {{- $res.Publish -}}
-  {{- /* Display width: requested width, else the content column (864px). */ -}}
   {{- $w := int (math.Min (int ($width | default 864)) $res.Width) -}}
   {{- $h := int ($height | default (div (mul $w $res.Height) $res.Width)) -}}
   {{- $x1 := $res.Resize (printf "%dx webp q85" $w) -}}
   {{- $x2 := $res.Resize (printf "%dx webp q85" (int (math.Min (mul $w 2) $res.Width))) -}}
   {{- $srcset := cond (eq $x1.RelPermalink $x2.RelPermalink) "" (printf "%s 1x, %s 2x" $x1.RelPermalink $x2.RelPermalink) -}}
-  {{- /* Must stay on one line: a multi-line tag is escaped by Markdown. */ -}}
+  {{- /* Keep on one line: Markdown escapes multi-line tags. */ -}}
   <img src="{{ $x1.RelPermalink }}"{{ with $srcset }} srcset="{{ . }}"{{ end }} data-zoom-src="{{ $res.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" width="{{ $w }}" height="{{ $h }}"{{ with $.Get "style" }} style="{{ . | safeCSS }}"{{ end }} loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async" />
 {{- else -}}
   <img src="{{ $src | safeURL }}"{{ with $alt }} alt="{{ . }}"{{ end }} class="{{ $class }}"{{ with $.Get "style" }} style="{{ . | safeCSS }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async" />

@@ -40,7 +40,4 @@
 {{ $bundle := sort $css "Name" | resources.Concat "css/bundle.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $bundle.Permalink }}">
 
-{{ template "_internal/google_analytics.html" . }}
-
-{{ partial "pixel.html" (dict "context" . "type" "script" ) }}
 {{ partial "tag_manager.html" (dict "context" . "type" "script" ) }}

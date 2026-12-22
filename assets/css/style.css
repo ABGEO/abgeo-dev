@@ -29,7 +29,6 @@ li > p {
   margin: calc(var(--line-height) * 0.5) 0;
 }
 
-/* Keep the aspect ratio now that images carry width/height attributes. */
 img[width][height] {
   height: auto;
 }
