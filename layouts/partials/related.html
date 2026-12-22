@@ -1,4 +1,11 @@
-{{- with where (site.RegularPages.Related .) "Section" .Section | first 3 }}
+{{- /* Up to 3 related posts from the same section, topped up with the latest ones. */ -}}
+{{- $section := where site.RegularPages "Section" .Section -}}
+{{- $related := where (site.RegularPages.Related .) "Section" .Section | first 3 -}}
+{{- if lt (len $related) 3 -}}
+  {{- $latest := complement ($related | append .) $section -}}
+  {{- $related = $related | append (first (sub 3 (len $related)) $latest) -}}
+{{- end -}}
+{{- with $related }}
 <div class="related">
   <h2>Related posts</h2>
   <ul>

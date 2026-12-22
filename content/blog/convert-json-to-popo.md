@@ -140,5 +140,6 @@ var_dump($resultObject);
 //}
 ```
 
+- [JSON to POPO project page](/projects/json-to-popo/)
 - [json-to-popo on GitHub](https://github.com/ABGEO/json-to-popo)
 - [json-to-popo on Packagist](https://packagist.org/packages/abgeo/json-to-popo)

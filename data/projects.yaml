@@ -305,7 +305,8 @@
     $person = $composer->composeObject(file_get_contents('person.json'), Person::class);
     ```
 
-    It has been installed more than 3,000 times from Packagist.
+    It has been installed more than 3,000 times from Packagist. For a step-by-step walkthrough, see
+    [Convert JSON to POPO](/blog/convert-json-to-popo/).
 
 - title: "XML to JSON"
   date: "2020-05-10"
@@ -657,6 +658,8 @@
     I built it to make IoT pentesting less of a setup chore. Instead of wiring up a separate router,
     flashing OpenWrt, and stitching together hostapd, dnsmasq, and iptables by hand every time, you
     get the whole rig in two `curl` commands. Edit `.env`, bring it up, and the device is on your sandbox.
+    It is the setup behind the traffic captures in
+    [Anyone on the Internet Can Ring Your Doorbell](/blog/anyone-can-ring-your-doorbell/).
 
     Mezz is defensive only. It is meant for inspecting devices you own, not for impersonating someone
     else's network. Container images are published to Docker Hub under `abgeo/mezz-*`.

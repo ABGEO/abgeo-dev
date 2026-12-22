@@ -170,7 +170,8 @@ the image's software list. You can find a link to it under "Set up job" in any r
 
 If you'd rather not maintain the list yourself,
 [free-disk-space](https://github.com/lumbroso-commons/free-disk-space) does the same thing with toggles. Pin it to a
-commit SHA, the same way you should pin any third-party action that runs with `sudo` on your runner:
+commit SHA, the same way you should [pin any third-party action](/blog/trivy-github-actions-compromised-full-payload-analysis/)
+that runs with `sudo` on your runner:
 
 ```yaml
 - uses: lumbroso-commons/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
