@@ -38,64 +38,98 @@ social:
 
 skills:
   - name: Go
+    group: "Languages and frameworks"
     includeInCV: true
   - name: Python
+    group: "Languages and frameworks"
     includeInCV: true
   - name: Flask
+    group: "Languages and frameworks"
   - name: FastAPI
+    group: "Languages and frameworks"
   - name: PHP
+    group: "Languages and frameworks"
     includeInCV: true
   - name: Symfony
+    group: "Languages and frameworks"
     includeInCV: true
   - name: Drupal
+    group: "Languages and frameworks"
     includeInCV: true
   - name: gRPC
+    group: "Architecture and APIs"
     includeInCV: true
   - name: Domain-Driven Design
+    group: "Architecture and APIs"
     includeInCV: true
   - name: Event-Driven Architecture
+    group: "Architecture and APIs"
     includeInCV: true
   - name: OpenTelemetry
+    group: "Observability"
     includeInCV: true
   - name: Vault
+    group: "Infrastructure and DevOps"
     includeInCV: true
   - name: OpenAPI Generator
+    group: "Architecture and APIs"
     includeInCV: true
   - name: SDK generation
+    group: "Architecture and APIs"
     includeInCV: true
   - name: GitOps
+    group: "Infrastructure and DevOps"
     includeInCV: true
   - name: Linux
+    group: "Infrastructure and DevOps"
   - name: Docker
+    group: "Infrastructure and DevOps"
   - name: Docker Compose
+    group: "Infrastructure and DevOps"
   - name: Kubernetes
+    group: "Infrastructure and DevOps"
     includeInCV: true
   - name: Rancher
+    group: "Infrastructure and DevOps"
   - name: k3s
+    group: "Infrastructure and DevOps"
   - name: AWS
+    group: "Infrastructure and DevOps"
     includeInCV: true
   - name: Terraform
+    group: "Infrastructure and DevOps"
     includeInCV: true
   - name: Ansible
+    group: "Infrastructure and DevOps"
     includeInCV: true
   - name: Grafana
+    group: "Observability"
     includeInCV: true
-  - name: Hashura
+  - name: Hasura
+    group: "Data and messaging"
     includeInCV: true
   - name: Jenkins
+    group: "Infrastructure and DevOps"
     includeInCV: true
   - name: RabbitMQ
+    group: "Data and messaging"
     includeInCV: true
   - name: Kafka
+    group: "Data and messaging"
     includeInCV: true
   - name: Redis
+    group: "Data and messaging"
     includeInCV: true
   - name: etcd
+    group: "Data and messaging"
   - name: MySQL
+    group: "Data and messaging"
     includeInCV: true
   - name: PostgreSQL
+    group: "Data and messaging"
     includeInCV: true
   - name: MongoDB
+    group: "Data and messaging"
     includeInCV: true
 
 awards:

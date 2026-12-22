@@ -1,16 +1,24 @@
+{{- /* Skills from data/profile.yaml. destination="cv": flat list of includeInCV skills. Otherwise grouped by `group`. */ -}}
 {{ $data := hugo.Data.profile.skills }}
-
-{{ with .Get "destination" }}
-{{ if eq . "cv" }}
-{{ $data = where $data "includeInCV" true }}
-{{ end }}
-{{ end }}
+{{ $cv := eq (.Get "destination") "cv" }}
 
 <div class="skills">
+  {{ if $cv }}
   <p>
-    {{ $skills := $data }}
+    {{ $skills := where $data "includeInCV" true }}
     {{ range $index, $skill := $skills }}
     {{ $skill.name }}{{ if lt $index (sub (len $skills) 1) }}, {{ end }}
     {{ end }}
   </p>
+  {{ else }}
+  {{ $order := slice "Languages and frameworks" "Architecture and APIs" "Infrastructure and DevOps" "Data and messaging" "Observability" }}
+  {{ range $group := $order }}
+  {{ with where $data "group" $group }}
+  <p><strong>{{ $group }}:</strong> {{ delimit (apply . "index" "." "name") ", " }}</p>
+  {{ end }}
+  {{ end }}
+  {{ with where $data "group" "not in" $order }}
+  <p><strong>Other:</strong> {{ delimit (apply . "index" "." "name") ", " }}</p>
+  {{ end }}
+  {{ end }}
 </div>
