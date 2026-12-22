@@ -46,3 +46,17 @@ img[width][height] {
 :not(pre) > code {
   color: #146a4f;
 }
+
+.calendly-inline-widget {
+  min-width: 320px;
+  max-width: 652px; /* Calendly's card width, so its ribbon sits in the corner */
+  min-height: 602px; /* Calendly height plus border, avoids a layout shift while it loads */
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Blend Calendly's white into the page and shift its blue towards the accent. */
+.calendly-inline-widget iframe {
+  mix-blend-mode: multiply;
+  filter: hue-rotate(-55deg);
+}
