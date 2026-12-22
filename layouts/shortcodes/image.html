@@ -1,27 +1,4 @@
 {{- /* Params: src, alt, position, width, height, style, priority. */ -}}
 {{- with .Get "src" -}}
-{{- $src := . -}}
-{{- $alt := $.Get "alt" | default "" | plainify -}}
-{{- $class := $.Get "position" | default "left" -}}
-{{- $width := $.Get "width" | default "" | replaceRE "px$" "" -}}
-{{- $height := $.Get "height" | default "" | replaceRE "px$" "" -}}
-{{- $priority := eq (printf "%v" ($.Get "priority")) "true" -}}
-{{- $loading := cond $priority "eager" "lazy" -}}
-{{- $fetch := cond $priority "high" "auto" -}}
-
-{{- $page := $.Page -}}
-{{- $res := or ($page.Resources.GetMatch (strings.TrimPrefix $page.RelPermalink $src)) (resources.Get (strings.TrimPrefix "/" $src)) -}}
-
-{{- if and $res (eq $res.ResourceType "image") (ne $res.MediaType.SubType "gif") (ne $res.MediaType.SubType "svg") -}}
-  {{- $res.Publish -}}
-  {{- $w := int (math.Min (int ($width | default 752)) $res.Width) -}}
-  {{- $h := int ($height | default (div (mul $w $res.Height) $res.Width)) -}}
-  {{- $x1 := partial "webp.html" (dict "res" $res "width" $w) -}}
-  {{- $x2 := partial "webp.html" (dict "res" $res "width" (int (math.Min (mul $w 2) $res.Width))) -}}
-  {{- $srcset := cond (eq $x1.RelPermalink $x2.RelPermalink) "" (printf "%s 1x, %s 2x" $x1.RelPermalink $x2.RelPermalink) -}}
-  {{- /* Keep on one line: Markdown escapes multi-line tags. */ -}}
-  <img src="{{ $x1.RelPermalink }}"{{ with $srcset }} srcset="{{ . }}"{{ end }} data-zoom-src="{{ $res.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" width="{{ $w }}" height="{{ $h }}"{{ with $.Get "style" }} style="{{ . | safeCSS }}"{{ end }} loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async" />
-{{- else -}}
-  <img src="{{ $src | safeURL }}"{{ with $alt }} alt="{{ . }}"{{ end }} class="{{ $class }}"{{ with $.Get "style" }} style="{{ . | safeCSS }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async" />
-{{- end -}}
+{{- partial "img.html" (dict "page" $.Page "src" . "alt" ($.Get "alt") "class" ($.Get "position" | default "left") "width" ($.Get "width") "height" ($.Get "height") "style" ($.Get "style") "priority" ($.Get "priority")) -}}
 {{- end -}}

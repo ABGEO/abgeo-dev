@@ -1,0 +1,7 @@
+{{- /* Overrides Hugo's figure to serve responsive WebP. Params: src, alt, caption, position, width, height, priority. */ -}}
+{{- with .Get "src" -}}
+<figure{{ with $.Get "position" }} class="{{ . }}"{{ end }}>
+  {{- partial "img.html" (dict "page" $.Page "src" . "alt" ($.Get "alt") "width" ($.Get "width") "height" ($.Get "height") "priority" ($.Get "priority")) -}}
+  {{- with $.Get "caption" }}<figcaption><p>{{ . | markdownify }}</p></figcaption>{{ end -}}
+</figure>
+{{- end -}}
