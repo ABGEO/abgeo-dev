@@ -1,5 +1,6 @@
 - title: "iMatiane"
   date: "2018-06-09"
+  archived: true
   cover: "cover.png"
   url: "https://imatiane.abgeo.dev"
   includeInCV: false
@@ -22,6 +23,7 @@
 
 - title: "Informatics.Ge"
   date: "2018-11-15"
+  archived: true
   cover: "cover.png"
   url: "https://informatics.ge"
   includeInCV: false
@@ -43,6 +45,7 @@
 
 - title: "Cherry Framework"
   date: "2019-02-27"
+  archived: true
   cover: "cover.png"
   url: "https://github.com/cherry-framework"
   description: "A small PHP MVC micro framework from 2019, split into standalone Composer packages for routing, requests, responses, templates and logging."
@@ -223,6 +226,7 @@
 
 - title: "covid19-cli"
   date: "2020-04-05"
+  archived: true
   cover: "cover.png"
   url: "https://github.com/ABGEO/covid19-cli"
   description: "A PHP command-line tool from 2020 that showed COVID-19 statistics per country in the terminal, built with Symfony Console."
@@ -252,6 +256,7 @@
 
 - title: "Stalin's List Website"
   date: "2020-04-25"
+  archived: true
   cover: "cover.png"
   url: "https://stalin.abgeo.dev"
   tags:
@@ -343,6 +348,7 @@
 
 - title: "goclockify"
   date: "2020-07-13"
+  featured: true
   cover: "cover.png"
   url: "https://github.com/ABGEO/goclockify"
   description: "A terminal UI client for the Clockify time tracker, written in Go: browse workspaces and create, edit and delete time entries."
@@ -374,6 +380,7 @@
 
 - title: "nomrebi-web"
   date: "2021-02-27"
+  archived: true
   cover: "cover.png"
   url: "https://nomrebi.abgeo.dev"
   description: "A Flask web app for looking up phone numbers in the Nomrebi.com database, with SMS sign-in and a Georgian interface."
@@ -398,6 +405,7 @@
 
 - title: "vaccination.py"
   date: "2021-09-01"
+  archived: true
   cover: "cover.png"
   url: "https://github.com/ABGEO/vaccination-py"
   description: "A Python CLI from 2021 for checking COVID-19 vaccine availability on Georgia's booking.moh.gov.ge from the terminal."
@@ -428,6 +436,7 @@
 
 - title: "httpinfo"
   date: "2022-03-05"
+  featured: true
   cover: "cover.png"
   url: "https://github.com/ABGEO/httpinfo"
   description: "A small shell script that explains any HTTP status code in the terminal, using the descriptions from MDN Web Docs."
@@ -459,6 +468,7 @@
 
 - title: "MailTM CLI"
   date: "2022-09-25"
+  featured: true
   cover: "cover.png"
   url: "https://github.com/ABGEO/mailtm"
   seoTitle: "Mail.tm CLI: Temporary Email From Your Terminal"
@@ -588,6 +598,7 @@
 - title: Follytics
   description: "Follytics is an open source GitHub follower analytics service that tracks follows and unfollows over time, with history and a README widget."
   date: "2025-03-03"
+  featured: true
   cover: "cover.png"
   url: "https://github.com/ABGEO/follytics"
   includeInCV: true
@@ -622,6 +633,7 @@
 
 - title: Mezz
   date: "2026-05-10"
+  featured: true
   cover: "cover.webp"
   url: "https://github.com/ABGEO/mezz"
   seoTitle: "Mezz: Docker WiFi Sandbox for IoT Security Testing"
@@ -742,6 +754,7 @@
 
 - title: Georgia MCP
   date: "2026-10-22"
+  featured: true
   cover: "cover.png"
   url: "https://github.com/ABGEO/georgia-mcp"
   includeInCV: true

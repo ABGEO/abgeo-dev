@@ -19,6 +19,13 @@
   list-style: none;
 }
 
+/* At least 24px tall so short one-line links meet the touch target size. */
+.index-section ul li a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 2px 0;
+}
+
 .index-section ul li:not(:empty)::before {
   content: "-";
   position: absolute;

@@ -86,6 +86,11 @@
       "permanent": true
     },
     {
+      "source": "/projects/page/:n(\\d+)/?",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
       "source": "/project/14(/.*)?",
       "destination": "/projects/nbg-currency-d8/",
       "permanent": true

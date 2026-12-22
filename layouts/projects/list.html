@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{- /* Featured projects as cards, then the rest and the archive as compact lists. One page, no pagination. */ -}}
 <h1>{{ .Title }}</h1>
 {{ with .Content }}
 <div class="index-content">
@@ -6,12 +7,19 @@
 </div>
 {{ end }}
 
-<div class="posts projects">
-    {{ range $i, $p := .Paginator.Pages }}
+{{ $all := .Pages.ByDate.Reverse }}
+{{ $featured := where $all "Params.featured" true }}
+{{ $archived := where $all "Params.archived" true }}
+{{ $other := complement $featured $archived $all }}
+
+{{ with $featured }}
+<section class="posts projects" aria-labelledby="featured">
+    <h2 id="featured">Featured</h2>
+    {{ range $i, $p := . }}
     <article class="post on-list">
-        <h2 class="post-title">
+        <h3 class="post-title">
             <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
-        </h2>
+        </h3>
 
         <div class="post-meta">
             {{- if .Date -}}
@@ -38,7 +46,21 @@
         </div>
     </article>
     {{ end }}
+</section>
+{{ end }}
 
-    {{ partial "pagination.html" . }}
-</div>
+{{ with $other }}
+<section class="project-group" aria-labelledby="more">
+    <h2 id="more">More projects</h2>
+    {{ partial "project-list.html" . }}
+</section>
+{{ end }}
+
+{{ with $archived }}
+<section class="project-group project-group--archived" aria-labelledby="archive">
+    <h2 id="archive">Archive</h2>
+    <p class="project-group__note">No longer maintained. Kept for reference.</p>
+    {{ partial "project-list.html" . }}
+</section>
+{{ end }}
 {{ end }}

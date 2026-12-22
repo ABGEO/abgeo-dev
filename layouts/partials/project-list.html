@@ -1,0 +1,12 @@
+{{- /* Compact project list: title, year, one-line summary. Context: a collection of project pages. */ -}}
+<ul class="project-list">
+  {{- range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+    {{- with .Date }} <span class="project-list__year">{{ .Format "2006" }}</span>{{ end }}
+    {{- with .Summary | plainify | htmlUnescape | strings.TrimSpace }}
+    <p class="project-list__summary">{{ . | truncate 160 }}</p>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>

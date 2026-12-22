@@ -18,10 +18,10 @@
     </div>
 
     <div class="framed">
-        <h2>Latest projects</h2>
+        <h2>Featured projects</h2>
 
         <ul>
-            {{ range (where .Site.RegularPages "Type" "projects" | first .Site.Params.LatestContentSize) }}
+            {{ range (where (where .Site.RegularPages "Type" "projects") "Params.featured" true).ByDate.Reverse }}
             <li><a href="{{ .Permalink }}">{{ .Title }}</a></li>
             {{end}}
         </ul>

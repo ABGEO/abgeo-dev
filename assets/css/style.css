@@ -71,3 +71,39 @@ img[width][height] {
   mix-blend-mode: multiply;
   filter: hue-rotate(-55deg);
 }
+
+/* Projects page: compact lists for "More projects" and "Archive". */
+.project-group {
+  margin-top: 40px;
+}
+
+.project-group__note {
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+  margin-top: 0;
+}
+
+.project-list {
+  list-style: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+.project-list li {
+  margin-bottom: 16px;
+}
+
+.project-list__year {
+  margin-left: 8px;
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+  font-size: 0.9em;
+}
+
+.project-list__summary {
+  margin: 4px 0 0;
+}
+
+.project-archived {
+  border-left: 4px solid var(--accent);
+  padding: 4px 12px;
+  margin: 0 0 20px;
+}

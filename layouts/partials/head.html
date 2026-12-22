@@ -12,7 +12,8 @@
 {{- end }}
 {{- /* Paginated lists: page N is its own canonical, not page 1. */ -}}
 {{- $canonical := .Permalink -}}
-{{- if in (slice "section" "term") .Kind -}}
+{{- /* Not for /projects/: it is a single page, and calling .Paginator would build page/2 and page/3. */ -}}
+{{- if and (in (slice "section" "term") .Kind) (ne .Section "projects") -}}
   {{- with .Paginator }}{{ if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end }}{{ end -}}
 {{- end }}
 <link rel="canonical" href="{{ $canonical }}" />
