@@ -6,6 +6,17 @@
   margin-bottom: 0;
 }
 
+/* Size the mobile dropdown to its links instead of the narrow trigger */
+.menu--mobile .menu__dropdown {
+  width: max-content;
+  min-width: 160px;
+  max-width: calc(100vw - 40px);
+}
+
+.menu--mobile .menu__dropdown a {
+  white-space: nowrap;
+}
+
 .header__logo::after {
   content: none;
   display: none;
