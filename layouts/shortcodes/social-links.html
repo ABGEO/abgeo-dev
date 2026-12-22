@@ -1,5 +1,5 @@
 <div class="social-links">
     {{ range where hugo.Data.profile.social "includeInAbout" true }}
-    <p>{{ .label }} :: <a href="{{ .url }}" target="_blank">{{ .url }}</a></p>
+    <p>{{ .label }} :: <a href="{{ .url }}" target="_blank">{{ replaceRE `^(https?://|mailto:)` "" .url }}</a></p>
     {{ end }}
 </div>

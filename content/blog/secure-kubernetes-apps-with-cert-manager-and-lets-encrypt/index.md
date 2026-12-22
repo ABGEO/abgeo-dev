@@ -46,7 +46,7 @@ readingTime = true
 
 In today's digital landscape, securing websites with SSL (Secure Sockets Layer) is essential. SSL not only encrypts data in transit, ensuring privacy and security for users, but also builds trust and improves the credibility of your application. Kubernetes, combined with [cert-manager](https://cert-manager.io/) and [Let’s Encrypt](https://letsencrypt.org/), makes managing SSL certificates seamless and automated.
 
-In this guide, we’ll demonstrate how to secure a Kubernetes-based web service with SSL. To make it engaging, we’ll deploy a Star Wars-themed demo service accessible at https://deathstar.abgeo.cloud. This service displays Death Star-related information and serves as a practical example of securing an application with cert-manager and Let’s Encrypt.
+In this guide, we’ll demonstrate how to secure a Kubernetes-based web service with SSL. To make it engaging, we’ll deploy a Star Wars-themed demo service accessible at [deathstar.abgeo.cloud](https://deathstar.abgeo.cloud). This service displays Death Star-related information and serves as a practical example of securing an application with cert-manager and Let’s Encrypt.
 
 By the end of this tutorial, you’ll have a working example of how to set up SSL in Kubernetes and the knowledge to apply this to your own projects. Ready your Kubernetes cluster, and let’s ensure your services are as secure as the Empire’s most formidable creation. May the Force of SSL certificates be with you!
 
@@ -191,7 +191,7 @@ Securing your application with SSL can be effortless when leveraging cert-manage
 
 For this tutorial, we’ll use the ACME issuer configured with Let’s Encrypt, a highly trusted and free service for issuing SSL certificates. This ensures your applications are secure, accessible, and follow modern best practices.
 
-In this section, we’ll guide you through configuring SSL for the Death Star service, making it securely accessible at https://deathstar.abgeo.cloud.
+In this section, we’ll guide you through configuring SSL for the Death Star service, making it securely accessible at `https://deathstar.abgeo.cloud`.
 
 ### Setting Up an Issuer
 
@@ -282,7 +282,7 @@ With these steps complete, we now have both staging and production ClusterIssuer
 
 Using the staging issuer, we can safely test our configurations without impacting production limits. Once verified, the production issuer will provide browser-trusted certificates for our applications.
 
-With this setup in place, we’re now ready to issue a certificate for our Ingress resource and secure the Death Star service at https://deathstar.abgeo.cloud. Let’s move on to the next step!
+With this setup in place, we’re now ready to issue a certificate for our Ingress resource and secure the Death Star service at `https://deathstar.abgeo.cloud`. Let’s move on to the next step!
 
 ### Request Staging Certificate
 

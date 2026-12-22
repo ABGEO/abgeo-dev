@@ -47,7 +47,8 @@
     {{- end -}}
 
     {{- with .Params.url -}}
-    <p>See project at: <a href="{{ . }}">{{ . }}</a></p>
+    {{- $host := (urls.Parse .).Host }}
+    <p>See project at: <a href="{{ . }}">{{ cond (eq $host "github.com") "GitHub" $host }}</a></p>
     {{- end -}}
   </div>
 
