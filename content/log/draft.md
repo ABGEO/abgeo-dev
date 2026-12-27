@@ -24,3 +24,17 @@ already say to delete the DNS record when you release an Elastic IP. The Treasur
 
 Check your DNS zones regularly and remove records that point at things you no longer own: released IPs, deleted
 buckets, old load balancers, cancelled SaaS accounts. Delete the record in the same change that removes the resource.
+
+---
+
+**The TV that knew it was being tested.** I watched [this RTINGS video](https://www.youtube.com/watch?v=1Lka-hNXP74)
+and got angry. They test TVs, and they found their own name inside LG's firmware. The TV recognized their motion test
+and fixed the picture only then. Real shows still looked choppy. They changed the test background from black to dark
+gray, and the fix stopped working.
+
+My first thought was: who else does this? Any product with firmware can learn a popular test, and reviewers often run
+the same test on every product. Take Vacuum Wars. What if vacuum makers tune their robots to pass those tests? I have
+no proof that anyone does, but before this video I wouldn't have asked.
+
+LG has since released an update, and RTINGS says it fixes real shows too. Good, but it's harder for me to trust reviews
+now. The reviewer can be honest and still get fooled by the product.
