@@ -18,5 +18,7 @@
         <a href="{{ .CurrentSection.RelPermalink }}">All entries</a>
         {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">Older &gt;</a>{{ end }}
     </nav>
+
+    {{ partial "comments.html" . }}
 </article>
 {{ end }}
