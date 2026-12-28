@@ -38,3 +38,24 @@ no proof that anyone does, but before this video I wouldn't have asked.
 
 LG has since released an update, and RTINGS says it fixes real shows too. Good, but it's harder for me to trust reviews
 now. The reviewer can be honest and still get fooled by the product.
+
+---
+
+**Claude Desktop was checking my computer.** Or it could have been. A researcher
+[found a hidden module](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md)
+in the app, called Umber Finch. It can read hardware IDs, open ports, proxy settings and antivirus status, and count
+key presses and mouse actions for five seconds. It counts them, but doesn't record which keys.
+
+The module was encrypted, and the key came from the server. Anthropic
+[says](https://x.com/addyosmani/status/2137276318526148657) it was a test on some accounts to catch account farms and
+resellers, that it didn't read chats, and that it's now off.
+
+I understand fighting abuse. But I use this app every day, and I had to learn about this from a stranger on X. Tell me
+what you collect and why, before you do it.
+
+The app had no switch for this check. If you don't want to rely on a promise, use Claude in the browser. Claude Code has
+separate telemetry, which you can turn off in `~/.claude/settings.json`:
+
+```json
+{ "env": { "DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1" } }
+```
